@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<!-- A four-track Christmas card. This one file is the whole thing: no other files, nothing sent anywhere. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="build" content="v1.2 · Dec 25 2026">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1e4b3a">
+<title>Merry Christmas, Caleb</title>
+<meta name="description" content="A four-track tape from Mot. Tap it to play.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e4b3a'/%3E%3Crect x='4' y='8' width='24' height='16' rx='2.5' fill='%2326272b'/%3E%3Crect x='6' y='10' width='20' height='7' rx='1.2' fill='%23c2302a'/%3E%3Ccircle cx='11.5' cy='19.5' r='2.3' fill='%23ebe3cf'/%3E%3Ccircle cx='20.5' cy='19.5' r='2.3' fill='%23ebe3cf'/%3E%3C/svg%3E">
+<style>
+/* One unit (--u) is a slice of the screen. The four-track is drawn 39 units wide
+   and 66 tall on an upright phone, or 78 wide and 39 tall on its side, so the
+   whole thing always fits whatever screen opens it. */
+:root{
+  --u: min(calc(100vw / 39), calc(100vh / 66));
+  --enamel:#1e4b3a;
+  --enamel-deep:#173a2d;
+  --recess:#0e221a;
+  --print:#eadfc4;
+  --print-dim:#a9bfae;
+  --ivory:#ebe3cf;
+  --ivory-shade:#b9b09a;
+  --tape-black:#19191b;
+  --tape-blue:#2251a6;
+  --tape-red:#c2302a;
+  --tape-orange:#cc661b;
+  --lamp-on:#ffb23e;
+  --lamp-off:#4a3520;
+  --led-on:#8dffb0;
+  --led-hot:#ffc24a;
+  --led-peak:#ff5a47;
+  --led-off:#0f2a1f;
+  --legend-font:"Avenir Next Condensed","Roboto Condensed","sans-serif-condensed","Arial Narrow",sans-serif;
+  --tape-font:"Arial Rounded MT Bold","Helvetica Neue",Roboto,Arial,sans-serif;
+}
+@supports (height:100dvh){
+  :root{ --u: min(calc(100vw / 39), calc(100dvh / 66)); }
+}
+@media (min-aspect-ratio:1/1){
+  :root{ --u: min(calc(100vw / 78), calc(100vh / 39)); }
+  @supports (height:100dvh){
+    :root{ --u: min(calc(100vw / 78), calc(100dvh / 39)); }
+  }
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; margin:0; overscroll-behavior:none; }
+body{
+  background:var(--enamel);
+  color:var(--print);
+  font-family:var(--legend-font);
+  -webkit-user-select:none; user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-touch-callout:none;
+  -webkit-text-size-adjust:100%; text-size-adjust:100%;
+  overscroll-behavior:none;
+  touch-action:manipulation;
+}
+button{
+  -webkit-appearance:none; appearance:none;
+  border:0; margin:0; padding:0;
+  font:inherit; color:inherit; background:none;
+  cursor:pointer;
+}
+button:focus-visible, .block:focus-visible{ outline:calc(var(--u) * .25) solid var(--print); outline-offset:calc(var(--u) * .3); }
+.visually-hidden{ position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+#stage{ position:fixed; left:0; top:0; right:0; bottom:0; }
+.scene{
+  position:absolute; left:50%; top:50%;
+  transform:translate(-50%,-50%);
+  opacity:0; visibility:hidden; pointer-events:none;
+  transition:opacity .28s ease, visibility 0s linear .28s;
+}
+#stage[data-scene="cover"] #cover,
+#stage[data-scene="deck"] #deck{
+  opacity:1; visibility:visible; pointer-events:auto;
+  transition:opacity .28s ease, visibility 0s;
+}
+
+/* while the tape is still in the air the deck takes no taps */
+#stage #deck.tape-arriving{ pointer-events:none; }
+
+/* ---------- Label-maker tape ---------- */
+.strip{
+  display:inline-block;
+  font-family:var(--tape-font);
+  font-weight:700;
+  letter-spacing:.13em;
+  line-height:1;
+  white-space:nowrap;
+  color:#f4f1e8;
+  background:var(--tape-black);
+  padding:.46em .62em .4em .72em;
+  border-radius:.16em;
+  box-shadow:inset 0 .08em 0 rgba(255,255,255,.2), inset 0 -.1em 0 rgba(0,0,0,.35), 0 .12em .22em rgba(0,0,0,.35);
+  text-shadow:0 .06em 0 rgba(0,0,0,.5), 0 -.03em 0 rgba(255,255,255,.3);
+}
+.strip.blue{ background:var(--tape-blue); }
+.strip.red{ background:var(--tape-red); }
+.strip.orange{ background:var(--tape-orange); }
+
+/* ---------- The case (the card) ---------- */
+#cover{
+  --c: min(calc(100vw / 36), calc(100vh / 56));
+  width:calc(var(--c) * 33);
+  height:calc(var(--c) * 52);
+  perspective:calc(var(--c) * 150);
+}
+@supports (height:100dvh){
+  #cover{ --c: min(calc(100vw / 36), calc(100dvh / 56)); }
+}
+.case{
+  position:absolute; left:0; top:0; width:100%; height:100%;
+  display:block;
+  cursor:pointer;
+  transform-style:preserve-3d;
+}
+.case:focus-visible{ outline:calc(var(--c) * .3) solid var(--print); outline-offset:calc(var(--c) * .6); border-radius:calc(var(--c) * 1.3); }
+.tray{
+  position:absolute; left:0; top:0; right:0; bottom:0;
+  border-radius:calc(var(--c) * 1.3);
+  background:#1c1d20;
+  box-shadow:0 calc(var(--c) * .9) calc(var(--c) * 2.2) rgba(0,0,0,.45);
+}
+.tray-tape{
+  position:absolute; left:50%; top:50%;
+  width:calc(var(--c) * 29);
+  transform:translate(-50%,-50%) rotate(90deg);
+}
+.tray-tape svg, .well svg, .flying-tape svg{ display:block; width:100%; height:auto; }
+.lid{
+  position:absolute; left:0; top:0; right:0; bottom:0;
+  transform-origin:left center;
+  transform-style:preserve-3d;
+}
+.lid-front, .lid-back{
+  position:absolute; left:0; top:0; right:0; bottom:0;
+  border-radius:calc(var(--c) * 1.3);
+  -webkit-backface-visibility:hidden; backface-visibility:hidden;
+  overflow:hidden;
+}
+.lid-back{
+  transform:rotateY(180deg);
+  background:var(--ivory);
+}
+.lid-back i{
+  position:absolute; left:12%; right:12%; height:calc(var(--c) * .12);
+  background:#b7ad95;
+}
+.lid-front{
+  background:#b6271f;
+  border:calc(var(--c) * .3) solid rgba(255,255,255,.3);
+}
+.jc-stripe{
+  position:absolute; left:-20%; right:-20%;
+  height:calc(var(--c) * 2.6);
+  transform:rotate(-14deg);
+}
+.jc-stripe.s1{ bottom:calc(var(--c) * 17.4); background:var(--ivory); }
+.jc-stripe.s2{ bottom:calc(var(--c) * 14.2); background:#d2a544; }
+.jc-stripe.s3{ bottom:calc(var(--c) * 11); background:#1e4b3a; }
+.jc-brand{
+  position:absolute; left:calc(var(--c) * 4.4); top:calc(var(--c) * 2.5);
+  font-size:calc(var(--c) * 2.5); font-weight:700; letter-spacing:.14em; line-height:1;
+  color:var(--ivory);
+}
+.jc-brand small{
+  display:block; margin-top:calc(var(--c) * .7);
+  font-size:calc(var(--c) * 1.2); font-weight:500; letter-spacing:.2em;
+}
+.jc-size{
+  position:absolute; right:calc(var(--c) * 2); top:calc(var(--c) * 6.2);
+  font-size:calc(var(--c) * 8.2); font-weight:800; line-height:1; letter-spacing:-.01em;
+  color:var(--ivory);
+}
+.note{
+  position:absolute; left:calc(var(--c) * 4.2); top:calc(var(--c) * 18);
+  display:flex; flex-direction:column; align-items:flex-start;
+  gap:calc(var(--c) * .9);
+  font-size:calc(var(--c) * 1.8);
+}
+.note .strip:nth-child(1){ transform:rotate(-1.4deg); }
+.note .strip:nth-child(2){ transform:rotate(.9deg); margin-left:calc(var(--c) * .9); }
+.note .strip:nth-child(3){ transform:rotate(-2deg); margin-top:calc(var(--c) * 1.6); margin-left:calc(var(--c) * 14); }
+.tap-strip{
+  position:absolute; left:50%; bottom:calc(var(--c) * 3.4);
+  font-size:calc(var(--c) * 1.6);
+  transform:translateX(-50%) rotate(-1deg);
+  animation:nudge 4.6s ease-in-out 1.6s infinite;
+}
+.tap-strip svg{ width:.8em; height:.8em; margin-right:.5em; vertical-align:-.06em; }
+@keyframes nudge{
+  0%, 86%, 100%{ transform:translateX(-50%) rotate(-1deg); }
+  89%{ transform:translateX(-50%) rotate(-4deg) scale(1.05); }
+  93%{ transform:translateX(-50%) rotate(2.5deg) scale(1.05); }
+  97%{ transform:translateX(-50%) rotate(-1.6deg); }
+}
+.jc-build{
+  position:absolute; right:calc(var(--c) * 1.7); bottom:calc(var(--c) * 1.2);
+  font-size:calc(var(--c) * 1.05); letter-spacing:.1em; line-height:1;
+  color:rgba(235,227,207,.8);
+}
+.sheen{
+  position:absolute; left:-30%; top:-10%; width:70%; height:130%;
+  background:rgba(255,255,255,.07);
+  transform:rotate(24deg);
+  pointer-events:none;
+}
+.hinge{
+  position:absolute; left:0; top:0; bottom:0; width:calc(var(--c) * 2.4);
+  background:rgba(0,0,0,.3);
+  pointer-events:none;
+}
+.hinge::before, .hinge::after{
+  content:""; position:absolute; left:0; right:0; height:calc(var(--c) * 4);
+  background:rgba(0,0,0,.35);
+}
+.hinge::before{ top:calc(var(--c) * 5); }
+.hinge::after{ bottom:calc(var(--c) * 5); }
+.flying-tape{ position:fixed; z-index:5; pointer-events:none; }
+
+/* ---------- The four-track ---------- */
+#deck{
+  width:calc(var(--u) * 39);
+  height:calc(var(--u) * 66);
+  display:grid;
+  grid-template-columns:1fr;
+  grid-template-rows:calc(var(--u) * 18) calc(var(--u) * 35.3) calc(var(--u) * 6.5) calc(var(--u) * 3.2);
+  grid-template-areas:"well" "mid" "transport" "plate";
+  row-gap:calc(var(--u) * .75);
+  padding-top:calc(var(--u) * .75);
+  touch-action:none;          /* no page pull or zoom here: a stray swipe must not reload the card in mid song */
+}
+@media (min-aspect-ratio:1/1){
+  #deck{
+    width:calc(var(--u) * 78);
+    height:calc(var(--u) * 39);
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:calc(var(--u) * 18) calc(var(--u) * 6.5) calc(var(--u) * 3.2);
+    grid-template-areas:"well mid" "transport mid" "plate mid";
+    align-content:center;
+    padding-top:0;
+  }
+  .mid{ align-self:center; height:calc(var(--u) * 35.3); }
+}
+.well{
+  grid-area:well;
+  margin:0 calc(var(--u) * 1.5);
+  border-radius:calc(var(--u) * 1.2);
+  background:var(--recess);
+  box-shadow:inset 0 calc(var(--u) * .5) calc(var(--u) * 1) rgba(0,0,0,.6);
+  display:grid; place-items:center;
+}
+.well .tape-seat{ width:calc(var(--u) * 26); }
+#deck.tape-arriving .tape-seat{ visibility:hidden; }
+
+.mid{
+  grid-area:mid;
+  display:grid;
+  grid-template-columns:calc(var(--u) * 15.5) calc(var(--u) * 19);
+  column-gap:calc(var(--u) * 1.5);
+  padding:0 calc(var(--u) * 1.5);
+}
+.song{ position:relative; display:flex; flex-direction:column; }
+.legend{
+  margin:0; height:calc(var(--u) * 1.4);
+  font-size:calc(var(--u) * 1.35); font-weight:700; letter-spacing:.2em; line-height:1;
+}
+.order{
+  --pitch: calc(var(--u) * 3.65);
+  position:relative; list-style:none; margin:0; padding:0;
+  height:calc(var(--u) * 28.85);
+}
+.slot{
+  pointer-events:none;
+  position:absolute; left:0; right:0;
+  height:calc(var(--u) * 3.3);
+  top:calc(var(--pitch) * var(--i));
+  display:flex; align-items:center;
+  font-size:calc(var(--u) * 1.35); font-weight:700;
+  color:var(--print-dim);
+}
+.slot::after{
+  content:""; position:absolute; left:calc(var(--u) * 2.1); right:0; top:0; bottom:0;
+  border:calc(var(--u) * .1) dashed rgba(234,223,196,.18);
+  border-radius:calc(var(--u) * .5);
+}
+.slot.lit{ color:var(--lamp-on); }
+.block{
+  position:absolute; left:calc(var(--u) * 2.1); right:0; top:0;
+  height:calc(var(--u) * 3.3);
+  display:flex; align-items:center;
+  padding:0 calc(var(--u) * .45);
+  transform:translateY(calc(var(--pitch) * var(--i)));
+  transition:transform .2s cubic-bezier(.2,.9,.3,1.15);
+  touch-action:none;
+  cursor:grab;
+  font-size:calc(var(--u) * 1.55);
+}
+.block .strip{ position:relative; transition:box-shadow .12s ease, transform .12s ease; }
+.block.picked .strip{
+  box-shadow:0 0 0 calc(var(--u) * .22) var(--print), 0 calc(var(--u) * .3) calc(var(--u) * .5) rgba(0,0,0,.4);
+  transform:translateX(calc(var(--u) * .5));
+}
+.block.dragging{ transition:none; z-index:3; cursor:grabbing; }
+.block.dragging .strip{ box-shadow:0 calc(var(--u) * .7) calc(var(--u) * 1.1) rgba(0,0,0,.5); }
+.block .prog{
+  position:absolute; left:0; bottom:calc(var(--u) * -.38); width:100%;
+  height:calc(var(--u) * .24);
+  background:var(--lamp-on);
+  transform:scaleX(0); transform-origin:left center;
+  border-radius:calc(var(--u) * .12);
+  pointer-events:none;
+}
+.order.with-hint .slot:nth-child(n+7)::after{ display:none; }
+.order.with-hint .slot:nth-child(n+7){ color:transparent; }
+.hint{
+  position:absolute; left:calc(var(--u) * 2.3); right:0;
+  top:calc(var(--u) * 23.4);
+  margin:0;
+  font-size:calc(var(--u) * 1.3); line-height:1.35; letter-spacing:.02em;
+  color:var(--print-dim);
+  transition:opacity .2s ease;
+  pointer-events:none;
+}
+.hint.hidden{ opacity:0; }
+.actions{
+  margin-top:calc(var(--u) * .55);
+  height:calc(var(--u) * 4.5);
+  display:flex; gap:calc(var(--u) * .55);
+}
+.cap{
+  flex:1 1 0;
+  height:calc(var(--u) * 4);
+  border-radius:calc(var(--u) * .5);
+  background:var(--ivory);
+  color:#1b1b1b;
+  font-size:calc(var(--u) * 1.25); font-weight:700; letter-spacing:.08em;
+  box-shadow:0 calc(var(--u) * .4) 0 var(--ivory-shade), 0 calc(var(--u) * .7) calc(var(--u) * .5) rgba(0,0,0,.35);
+  transition:transform .05s ease, box-shadow .05s ease;
+}
+.cap:active:not(:disabled){
+  transform:translateY(calc(var(--u) * .3));
+  box-shadow:0 calc(var(--u) * .1) 0 var(--ivory-shade), 0 calc(var(--u) * .2) calc(var(--u) * .2) rgba(0,0,0,.35);
+}
+.cap:disabled{ background:#7f8f80; color:#31453a; box-shadow:0 calc(var(--u) * .4) 0 #5f6f62; cursor:default; }
+
+.tracks{ display:grid; grid-template-columns:repeat(4, 1fr); column-gap:calc(var(--u) * .45); }
+.track{
+  display:flex; flex-direction:column; align-items:center;
+  gap:calc(var(--u) * .65);
+  padding:calc(var(--u) * .9) 0 calc(var(--u) * .8);
+  background:var(--enamel-deep);
+  border:calc(var(--u) * .1) solid rgba(234,223,196,.3);
+  border-radius:calc(var(--u) * .8);
+}
+.tnum{ font-size:calc(var(--u) * 1.7); font-weight:800; line-height:1; }
+.tname{ font-size:calc(var(--u) * 1.15); font-weight:700; letter-spacing:.02em; line-height:1; }
+.lamp{
+  width:calc(var(--u) * 1.5); height:calc(var(--u) * 1.5); border-radius:50%;
+  background:var(--lamp-off);
+  border:calc(var(--u) * .16) solid #20170c;
+  transition:background-color .1s ease;
+}
+.track[aria-pressed="true"] .lamp{ background:var(--lamp-on); }
+.meter{
+  flex:1 1 auto; width:calc(var(--u) * 2.3);
+  display:flex; flex-direction:column; justify-content:space-between;
+  padding:calc(var(--u) * .3);
+  background:#0b1a14;
+  border-radius:calc(var(--u) * .35);
+}
+.seg{ display:block; height:calc(var(--u) * 1.05); border-radius:calc(var(--u) * .15); background:var(--led-off); }
+.seg.lit{ background:var(--led-on); }
+.seg.lit.hot{ background:var(--led-hot); }
+.seg.lit.peak{ background:var(--led-peak); }
+.toggle{ width:calc(var(--u) * 3.6); height:auto; display:block; }
+.toggle .bat{ transform-origin:22px 35px; transition:transform .13s cubic-bezier(.3,1.5,.5,1); }
+.track[aria-pressed="false"] .toggle .bat{ transform:scaleY(-1); }
+
+.transport{
+  grid-area:transport;
+  margin:0 calc(var(--u) * 1.5);
+  display:flex; gap:calc(var(--u) * .7); align-items:flex-start;
+}
+.key{
+  flex:0 0 calc(var(--u) * 7.3);
+  height:calc(var(--u) * 5.5);
+  border-radius:calc(var(--u) * .45) calc(var(--u) * .45) calc(var(--u) * .8) calc(var(--u) * .8);
+  background:var(--ivory);
+  color:#1b1b1b;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:calc(var(--u) * .35);
+  box-shadow:0 calc(var(--u) * .6) 0 var(--ivory-shade), 0 calc(var(--u) * 1) calc(var(--u) * .7) rgba(0,0,0,.4);
+  transition:transform .06s ease, box-shadow .06s ease;
+}
+.key svg{ width:calc(var(--u) * 2.1); height:calc(var(--u) * 2.1); display:block; }
+.key span{ font-size:calc(var(--u) * 1.1); font-weight:700; letter-spacing:.14em; line-height:1; }
+.key:active, .key.down{
+  transform:translateY(calc(var(--u) * .5));
+  box-shadow:0 calc(var(--u) * .1) 0 var(--ivory-shade), 0 calc(var(--u) * .25) calc(var(--u) * .3) rgba(0,0,0,.4);
+}
+.key.down{ background:#d9d0b8; }
+.counter{
+  margin-left:auto;
+  height:calc(var(--u) * 5.5);
+  padding:0 calc(var(--u) * .6);
+  display:flex; align-items:center; gap:calc(var(--u) * .25);
+  background:#0c0c0d;
+  border:calc(var(--u) * .22) solid #6f6a5c;
+  border-radius:calc(var(--u) * .5);
+}
+.digit{
+  width:calc(var(--u) * 2.1); height:calc(var(--u) * 3.4);
+  overflow:hidden;
+  background:#f1ead8; color:#141414;
+  border-radius:calc(var(--u) * .2);
+}
+.roll{
+  display:block;
+  font-size:calc(var(--u) * 2.6); font-weight:700; line-height:calc(var(--u) * 3.4);
+  text-align:center;
+  transform:translateY(calc(var(--u) * -3.4 * var(--n)));
+  transition:transform .22s cubic-bezier(.3,.8,.3,1);
+}
+.roll b{ display:block; font-weight:700; }
+
+.plate{
+  grid-area:plate;
+  margin:0 calc(var(--u) * 1.5);
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:calc(var(--u) * 1.15); letter-spacing:.14em; line-height:1;
+  color:var(--print-dim);
+}
+.plate.talking .model{ display:none; }
+.plate.talking .badge{ color:var(--print); }
+.plate.talking{ justify-content:flex-end; }
+.badge{
+  height:100%;
+  padding:0 calc(var(--u) * .2) 0 calc(var(--u) * 1.4);
+  font-size:calc(var(--u) * 1.15); letter-spacing:.08em;
+  color:var(--print-dim);
+}
+
+@media (prefers-reduced-motion:reduce){
+  .tap-strip{ animation:none; }
+  .scene, .block, .roll, .toggle .bat, .key, .cap{ transition:none; }
+}
+</style>
+</head>
+<body>
+
+<main id="stage" data-scene="cover">
+  <h1 class="visually-hidden">Merry Christmas, Caleb</h1>
+
+  <section id="cover" class="scene" aria-label="Cassette case">
+    <div id="case" class="case" role="button" tabindex="0" aria-label="Merry Christmas, Caleb. Mot. Tap to play the tape.">
+      <span class="tray"><span class="tray-tape" id="trayTape"></span></span>
+      <span class="lid" id="lid">
+        <span class="lid-back"><i style="top:22%"></i><i style="top:34%"></i><i style="top:46%"></i><i style="top:58%"></i><i style="top:70%"></i></span>
+        <span class="lid-front">
+          <span class="jc-stripe s1"></span><span class="jc-stripe s2"></span><span class="jc-stripe s3"></span>
+          <span class="jc-brand">FOUR TRACK<small>TYPE I NORMAL BIAS</small></span>
+          <span class="jc-size">C-25</span>
+          <span class="note">
+            <span class="strip">MERRY CHRISTMAS,</span>
+            <span class="strip">CALEB.</span>
+            <span class="strip">MOT</span>
+          </span>
+          <span class="strip blue tap-strip"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0.5 L9.5 5 L1 9.5 Z" fill="#f4f1e8"/></svg>TAP TO PLAY</span>
+          <span class="jc-build" id="coverBuild"></span>
+          <span class="sheen"></span>
+          <span class="hinge"></span>
+        </span>
+      </span>
+    </div>
+  </section>
+
+  <section id="deck" class="scene" aria-label="Four-track recorder">
+    <div class="well" id="well"><div class="tape-seat" id="tapeSeat"></div></div>
+
+    <div class="mid">
+      <div class="song">
+        <h2 class="legend">SONG ORDER</h2>
+        <ol id="order" class="order"></ol>
+        <p id="hint" class="hint">Drag a part to move it. Tap one, then press AGAIN or CUT.</p>
+        <div class="actions">
+          <button id="btnAgain" class="cap" type="button" aria-label="Play the picked part again" disabled>AGAIN</button>
+          <button id="btnCut" class="cap" type="button" aria-label="Cut the picked part" disabled>CUT</button>
+          <button id="btnReset" class="cap" type="button" aria-label="Put the song back how it came" disabled>RESET</button>
+        </div>
+      </div>
+      <div class="tracks" id="tracks" role="group" aria-label="Tracks"></div>
+    </div>
+
+    <div class="transport">
+      <button id="keyStop" class="key" type="button" aria-label="Stop">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="1.5" fill="#1b1b1b"/></svg><span>STOP</span>
+      </button>
+      <button id="keyPlay" class="key" type="button" aria-label="Play">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5 L18 10 L4 17.5 Z" fill="#1b1b1b"/></svg><span>PLAY</span>
+      </button>
+      <button id="keyEject" class="key" type="button" aria-label="Eject the tape and close the case">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 L18 11 L2 11 Z" fill="#1b1b1b"/><rect x="2" y="13.5" width="16" height="3.5" rx="1" fill="#1b1b1b"/></svg><span>EJECT</span>
+      </button>
+      <div class="counter" id="counter" role="img" aria-label="Tape counter"></div>
+    </div>
+
+    <div class="plate" id="plate">
+      <span class="model">FOUR TRACK MODEL C-25</span>
+      <button id="badge" class="badge" type="button" aria-label="Version. Tap to check for a newer one."></button>
+    </div>
+  </section>
+</main>
+
+<script>
+'use strict';
+
+/* ==========================================================================
+   A four-track Christmas card.
+   Sections of this file: helpers, song, sound, player, saved state, screen,
+   touch, opening and closing the case, version check, start-up.
+   ========================================================================== */
+
+/* ---------- Helpers ---------- */
+
+function byId(id){
+  return document.getElementById(id);
+}
+
+function clamp(value, low, high){
+  return Math.min(high, Math.max(low, value));
+}
+
+function midiToHz(midi){
+  return 440 * Math.pow(2, (midi - 69) / 12);
+}
+
+function prefersReducedMotion(){
+  return Boolean(window.matchMedia) && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+/* A small repeatable random number maker (the well-known "mulberry32"), so the
+   drum sounds come out the same every time the card is opened. */
+function makeRandom(seed){
+  let state = seed >>> 0;
+  return function nextRandom(){
+    state = (state + 0x6D2B79F5) >>> 0;
+    let mixed = state;
+    mixed = Math.imul(mixed ^ (mixed >>> 15), mixed | 1);
+    mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), mixed | 61);
+    return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* ==========================================================================
+   SONG
+   The verse and chorus are "Jingle Bells" (James Pierpont, 1857, public
+   domain). The intro, bridge and ending were written for this tape.
+   ========================================================================== */
+/* SONG-BEGIN */
+
+const TEMPO_BPM = 108;
+const BEATS_PER_BAR = 4;
+const STEPS_PER_BAR = 16;                 /* drum patterns are written in sixteenth notes */
+const BEATS_PER_STEP = BEATS_PER_BAR / STEPS_PER_BAR;
+const SECONDS_PER_BEAT = 60 / TEMPO_BPM;
+const SECONDS_PER_BAR = SECONDS_PER_BEAT * BEATS_PER_BAR;
+
+/* Tunes are written as NOTE:LENGTH. A length of 1 is one quarter note of the
+   printed sheet music. The band plays in a slow backbeat, so that quarter note
+   lasts half a beat here and one bar of the band holds 8 of them. */
+const TUNE_UNIT_BEATS = 0.5;
+const BELL_OCTAVE_SHIFT = 12;             /* bells ring one octave above the written tune */
+
+const TRACK_DRUMS = 0;
+const TRACK_BASS = 1;
+const TRACK_KEYS = 2;
+const TRACK_BELLS = 3;
+const TRACK_NAMES = ['DRUMS', 'BASS', 'KEYS', 'BELLS'];
+const TRACK_COUNT = TRACK_NAMES.length;
+
+const CHORUS_TUNE =
+  'E5:1 E5:1 E5:2 | E5:1 E5:1 E5:2 | E5:1 G5:1 C5:1.5 D5:.5 | E5:4 | ' +
+  'F5:1 F5:1 F5:1.5 F5:.5 | F5:1 E5:1 E5:1 E5:.5 E5:.5 | E5:1 D5:1 D5:1 E5:1 | D5:2 G5:2 | ' +
+  'E5:1 E5:1 E5:2 | E5:1 E5:1 E5:2 | E5:1 G5:1 C5:1.5 D5:.5 | E5:4 | ' +
+  'F5:1 F5:1 F5:1.5 F5:.5 | F5:1 E5:1 E5:1 E5:.5 E5:.5 | G5:1 G5:1 F5:1 D5:1 | C5:4';
+
+const VERSE_TUNE =
+  'G4:1 E5:1 D5:1 C5:1 | G4:3 G4:.5 G4:.5 | G4:1 E5:1 D5:1 C5:1 | A4:4 | ' +
+  'A4:1 F5:1 E5:1 D5:1 | B4:4 | G5:1 G5:1 F5:1 D5:1 | E5:4 | ' +
+  'G4:1 E5:1 D5:1 C5:1 | G4:4 | G4:1 E5:1 D5:1 C5:1 | A4:3 A4:1 | ' +
+  'A4:1 F5:1 E5:1 D5:1 | G5:1 G5:1 G5:1.5 G5:.5 | A5:1 G5:1 F5:1 D5:1 | C5:2 G5:2';
+
+const INTRO_TUNE = 'rest:8 | G4:2 B4:2 D5:2 F5:2';
+
+const BRIDGE_TUNE = 'E5:3 D5:1 C5:2 A4:2 | A4:2 C5:2 E5:4 | F5:3 E5:1 D5:2 C5:2 | D5:4 B4:2 D5:2';
+
+const ENDING_TUNE =
+  'F5:1 F5:1 F5:1.5 F5:.5 | F5:1 E5:1 E5:1 E5:.5 E5:.5 | G5:1 G5:1 F5:1 D5:1 | C5:4 | ' +
+  'C5:1 E5:1 G5:1 C6:5';
+
+/* Each chord: the bass note, and the notes the keys play. Numbers are MIDI
+   notes, where 60 is middle C. */
+const CHORDS = {
+  'C':     {bass: 36, keys: [55, 60, 64]},
+  'C/G':   {bass: 43, keys: [55, 60, 64]},
+  'F':     {bass: 41, keys: [57, 60, 65]},
+  'G7':    {bass: 43, keys: [55, 59, 62, 65]},
+  'Dm7':   {bass: 38, keys: [57, 60, 62, 65]},
+  'D7':    {bass: 38, keys: [57, 60, 62, 66]},
+  'Am7':   {bass: 45, keys: [57, 60, 64, 67]},
+  'Fmaj7': {bass: 41, keys: [57, 60, 64]},
+  'Cadd9': {bass: 36, keys: [55, 60, 62, 64]},
+  'C69':   {bass: 36, keys: [52, 57, 62, 67, 72]}
+};
+
+/* Drum and sleigh-bell patterns: 16 marks per bar.
+   X = hard hit, x = medium, o = soft, . = nothing. */
+const DRUM_PATTERNS = {
+  silent:     {},
+  introFill:  {kick: '............X...', snare: '..........o.x.XX'},
+  verse:      {kick: 'X.....x...x.....', rim: '....X.......X...', hat: 'x.o.x.o.x.o.x.o.'},
+  verseFill:  {kick: 'X.....x...x.....', rim: '....X...........', snare: '............x.xX', hat: 'x.o.x.o.x.o.....'},
+  chorusTop:  {kick: 'X.....x...X...x.', snare: '....X.......X...', hat: 'x.x.x.x.x.x.x.x.', crash: 'X...............'},
+  chorus:     {kick: 'X.....x...X...x.', snare: '....X.......X...', hat: 'x.x.x.x.x.x.x.x.', open: '..............x.'},
+  chorusFill: {kick: 'X.....x...X.....', snare: '....X.....x.XxXX', hat: 'x.x.x.x.x.......'},
+  bridge:     {kick: 'X.........x.....', rim: '........X.......', hat: 'x...o...x...o...'},
+  bridgeLift: {kick: 'X.........x.....', rim: '........X.......', hat: 'x...o...x...o...', snare: '............o.xX'},
+  endHit:     {kick: 'X...............', crash: 'X...............'}
+};
+
+const SLEIGH_SOFT = 'o...x...o...x...';
+const SLEIGH_FULL = 'X.x.X.x.X.x.X.x.';
+const SLEIGH_SPARSE = '....x.......x...';
+
+/* How each part of the song is put together, bar by bar. "chords" has two
+   entries per bar because chords can change halfway through a bar. */
+const SECTION_RECIPES = {
+  intro: {
+    label: 'INTRO', color: '', bars: 2,
+    tune: INTRO_TUNE, tuneVelocity: 0.6, doubleTune: false,
+    chords: ['Cadd9', 'Cadd9', 'G7', 'G7'],
+    drums: ['silent', 'introFill'],
+    sleigh: ['o.o.o.o.x.x.x.x.', 'x.x.x.x.X.X.X.X.'],
+    keys: ['held', 'held'],
+    bass: ['rest', 'walkup']
+  },
+  verse: {
+    label: 'VERSE', color: 'blue', bars: 8,
+    tune: VERSE_TUNE, tuneVelocity: 0.85, doubleTune: false,
+    chords: ['C', 'C', 'C', 'F', 'Dm7', 'G7', 'G7', 'C', 'C', 'C', 'C', 'F', 'Dm7', 'C/G', 'G7', 'C'],
+    drums: ['verse', 'verse', 'verse', 'verse', 'verse', 'verse', 'verse', 'verseFill'],
+    sleigh: [SLEIGH_SOFT, SLEIGH_SOFT, SLEIGH_SOFT, SLEIGH_SOFT, SLEIGH_SOFT, SLEIGH_SOFT, SLEIGH_SOFT, SLEIGH_SOFT],
+    keys: ['stabs', 'stabs', 'stabs', 'stabs', 'stabs', 'stabs', 'stabs', 'stabs'],
+    bass: ['steady', 'steady', 'steady', 'steady', 'steady', 'steady', 'steady', 'steady']
+  },
+  chorus: {
+    label: 'CHORUS', color: 'red', bars: 8,
+    tune: CHORUS_TUNE, tuneVelocity: 1, doubleTune: true,
+    chords: ['C', 'C', 'C', 'C', 'F', 'C', 'D7', 'G7', 'C', 'C', 'C', 'C', 'F', 'C', 'G7', 'C'],
+    drums: ['chorusTop', 'chorus', 'chorus', 'chorus', 'chorus', 'chorus', 'chorus', 'chorusFill'],
+    sleigh: [SLEIGH_FULL, SLEIGH_FULL, SLEIGH_FULL, SLEIGH_FULL, SLEIGH_FULL, SLEIGH_FULL, SLEIGH_FULL, SLEIGH_FULL],
+    keys: ['quarters', 'quarters', 'quarters', 'quarters', 'quarters', 'quarters', 'quarters', 'quarters'],
+    bass: ['driving', 'driving', 'driving', 'driving', 'driving', 'driving', 'driving', 'driving']
+  },
+  bridge: {
+    label: 'BRIDGE', color: 'orange', bars: 4,
+    tune: BRIDGE_TUNE, tuneVelocity: 0.8, doubleTune: false,
+    chords: ['Am7', 'Am7', 'Fmaj7', 'Fmaj7', 'Dm7', 'Dm7', 'G7', 'G7'],
+    drums: ['bridge', 'bridge', 'bridge', 'bridgeLift'],
+    sleigh: [SLEIGH_SPARSE, SLEIGH_SPARSE, SLEIGH_SPARSE, 'o.o.o.o.x.x.xxXX'],
+    keys: ['arpeggio', 'arpeggio', 'arpeggio', 'arpeggio'],
+    bass: ['long', 'long', 'long', 'turnaround']
+  },
+  ending: {
+    label: 'ENDING', color: '', bars: 3,
+    tune: ENDING_TUNE, tuneVelocity: 1, doubleTune: true,
+    chords: ['F', 'C', 'G7', 'C', 'C69', 'C69'],
+    drums: ['chorus', 'chorusFill', 'endHit'],
+    sleigh: [SLEIGH_FULL, SLEIGH_FULL, 'XxXxxxxxoooooo..'],
+    keys: ['quarters', 'quarters', 'rolled'],
+    bass: ['driving', 'driving', 'long']
+  }
+};
+
+const DEFAULT_ORDER = ['intro', 'verse', 'chorus', 'bridge', 'ending'];
+const MAX_BLOCKS = 8;
+
+const NOTE_OFFSETS = {C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11};
+
+/* "E5" becomes 76, "F#4" becomes 66. */
+function noteNameToMidi(name){
+  const isSharp = name[1] === '#';
+  const octave = Number(name.slice(isSharp ? 2 : 1));
+  return 12 * (octave + 1) + NOTE_OFFSETS[name[0]] + (isSharp ? 1 : 0);
+}
+
+/* Turns a tune string into a list of notes, each knowing when it starts. */
+function parseTune(text){
+  const notes = [];
+  let startUnit = 0;
+  const tokens = text.replace(/\|/g, ' ').split(/\s+/).filter(Boolean);
+  for (const token of tokens){
+    const parts = token.split(':');
+    const units = Number(parts[1]);
+    if (parts[0] !== 'rest'){
+      notes.push({midi: noteNameToMidi(parts[0]), units: units, startUnit: startUnit});
+    }
+    startUnit += units;
+  }
+  return notes;
+}
+
+function velocityOfMark(mark){
+  if (mark === 'X') return 1;
+  if (mark === 'x') return 0.7;
+  if (mark === 'o') return 0.4;
+  return 0;
+}
+
+function addPattern(events, pattern, voice, track, barIndex){
+  if (!pattern) return;
+  for (let step = 0; step < STEPS_PER_BAR; step++){
+    const velocity = velocityOfMark(pattern[step]);
+    if (velocity > 0){
+      events.push({track: track, voice: voice, beat: barIndex * BEATS_PER_BAR + step * BEATS_PER_STEP, velocity: velocity});
+    }
+  }
+}
+
+function addDrumBar(events, kit, barIndex){
+  for (const voice of Object.keys(kit)){
+    addPattern(events, kit[voice], voice, TRACK_DRUMS, barIndex);
+  }
+}
+
+function addTune(events, recipe){
+  for (const note of parseTune(recipe.tune)){
+    const beat = note.startUnit * TUNE_UNIT_BEATS;
+    events.push({track: TRACK_BELLS, voice: 'bell', beat: beat, midi: note.midi + BELL_OCTAVE_SHIFT, velocity: recipe.tuneVelocity});
+    if (recipe.doubleTune){
+      events.push({track: TRACK_BELLS, voice: 'bell', beat: beat, midi: note.midi, velocity: recipe.tuneVelocity * 0.5});
+    }
+  }
+}
+
+/* In the recipes below every note is written as: where it falls in the bar
+   (in beats, 0 to 4), how long it lasts (in beats) and how hard it is played
+   (0 to 1). */
+function addChord(events, chord, beat, beats, velocity){
+  events.push({track: TRACK_KEYS, voice: 'keys', beat: beat, beats: beats, notes: chord.keys, velocity: velocity});
+}
+
+function addKeysHeld(events, chordA, chordB, barBeat){
+  if (chordA === chordB){
+    addChord(events, chordA, barBeat, 3.8, 0.55);
+  } else {
+    addChord(events, chordA, barBeat, 1.9, 0.55);
+    addChord(events, chordB, barBeat + 2, 1.9, 0.55);
+  }
+}
+
+function addKeysStabs(events, chordA, chordB, barBeat){
+  addChord(events, chordA, barBeat, 1.2, 0.6);
+  addChord(events, chordA, barBeat + 1.5, 0.4, 0.35);
+  addChord(events, chordB, barBeat + 2, 1.2, 0.6);
+  addChord(events, chordB, barBeat + 3.5, 0.4, 0.35);
+}
+
+function addKeysQuarters(events, chordA, chordB, barBeat){
+  addChord(events, chordA, barBeat, 0.8, 0.6);
+  addChord(events, chordA, barBeat + 1, 0.8, 0.42);
+  addChord(events, chordB, barBeat + 2, 0.8, 0.6);
+  addChord(events, chordB, barBeat + 3, 0.8, 0.42);
+}
+
+/* Plays the chord one note at a time, up and back, in eighth notes. */
+function addKeysArpeggio(events, chordA, chordB, barBeat){
+  const climb = [0, 1, 2, 1];
+  for (let eighth = 0; eighth < 8; eighth++){
+    const chord = eighth < 4 ? chordA : chordB;
+    const note = chord.keys[climb[eighth % 4] % chord.keys.length] + 12;
+    events.push({track: TRACK_KEYS, voice: 'keys', beat: barBeat + eighth * 0.5, beats: 0.9, notes: [note], velocity: 0.5});
+  }
+}
+
+/* The last chord, strummed upward so each note lands just after the one below. */
+function addKeysRolled(events, chord, barBeat){
+  const ROLL_GAP_BEATS = 0.07;
+  chord.keys.forEach(function addRolledNote(note, index){
+    events.push({track: TRACK_KEYS, voice: 'keys', beat: barBeat + index * ROLL_GAP_BEATS, beats: 3.6, notes: [note], velocity: 0.7});
+  });
+}
+
+function addKeysBar(events, style, chordA, chordB, barBeat){
+  if (style === 'held') addKeysHeld(events, chordA, chordB, barBeat);
+  if (style === 'stabs') addKeysStabs(events, chordA, chordB, barBeat);
+  if (style === 'quarters') addKeysQuarters(events, chordA, chordB, barBeat);
+  if (style === 'arpeggio') addKeysArpeggio(events, chordA, chordB, barBeat);
+  if (style === 'rolled') addKeysRolled(events, chordA, barBeat);
+}
+
+function addBassNote(events, midi, beat, beats, velocity){
+  events.push({track: TRACK_BASS, voice: 'bass', beat: beat, beats: beats, midi: midi, velocity: velocity});
+}
+
+function addBassSteady(events, chordA, chordB, barBeat){
+  addBassNote(events, chordA.bass, barBeat, 1.4, 0.9);
+  addBassNote(events, chordA.bass, barBeat + 1.5, 0.45, 0.6);
+  addBassNote(events, chordB.bass, barBeat + 2, 1.4, 0.9);
+  addBassNote(events, chordB.bass, barBeat + 3.5, 0.45, 0.6);
+}
+
+function addBassDriving(events, chordA, chordB, barBeat){
+  [chordA, chordB].forEach(function addHalfBar(chord, half){
+    const start = barBeat + half * 2;
+    addBassNote(events, chord.bass, start, 0.45, 0.95);
+    addBassNote(events, chord.bass, start + 0.5, 0.45, 0.6);
+    addBassNote(events, chord.bass + 12, start + 1, 0.45, 0.8);
+    addBassNote(events, chord.bass, start + 1.5, 0.45, 0.6);
+  });
+}
+
+function addBassLong(events, chordA, chordB, barBeat){
+  if (chordA === chordB){
+    addBassNote(events, chordA.bass, barBeat, 3.7, 0.85);
+  } else {
+    addBassNote(events, chordA.bass, barBeat, 1.9, 0.85);
+    addBassNote(events, chordB.bass, barBeat + 2, 1.9, 0.85);
+  }
+}
+
+/* Three notes that climb G, A, B and point back to C. */
+function addBassWalkup(events, barBeat){
+  addBassNote(events, 43, barBeat + 1, 0.9, 0.8);
+  addBassNote(events, 45, barBeat + 2, 0.9, 0.8);
+  addBassNote(events, 47, barBeat + 3, 0.9, 0.9);
+}
+
+function addBassTurnaround(events, chordA, barBeat){
+  addBassNote(events, chordA.bass, barBeat, 1.9, 0.85);
+  addBassNote(events, 45, barBeat + 2, 0.9, 0.8);
+  addBassNote(events, 47, barBeat + 3, 0.9, 0.9);
+}
+
+function addBassBar(events, style, chordA, chordB, barBeat){
+  if (style === 'steady') addBassSteady(events, chordA, chordB, barBeat);
+  if (style === 'driving') addBassDriving(events, chordA, chordB, barBeat);
+  if (style === 'long') addBassLong(events, chordA, chordB, barBeat);
+  if (style === 'walkup') addBassWalkup(events, barBeat);
+  if (style === 'turnaround') addBassTurnaround(events, chordA, barBeat);
+}
+
+/* Sorts a section's notes into one list per bar, with each note's time
+   counted from the start of its own bar. */
+function groupEventsByBar(events, barCount){
+  const bars = [];
+  for (let bar = 0; bar < barCount; bar++) bars.push([]);
+  for (const event of events){
+    const barIndex = Math.min(barCount - 1, Math.floor(event.beat / BEATS_PER_BAR + 1e-9));
+    const copy = Object.assign({}, event);
+    copy.beat = event.beat - barIndex * BEATS_PER_BAR;
+    bars[barIndex].push(copy);
+  }
+  return bars;
+}
+
+function buildSection(id){
+  const recipe = SECTION_RECIPES[id];
+  const events = [];
+  addTune(events, recipe);
+  for (let bar = 0; bar < recipe.bars; bar++){
+    const chordA = CHORDS[recipe.chords[bar * 2]];
+    const chordB = CHORDS[recipe.chords[bar * 2 + 1]];
+    const barBeat = bar * BEATS_PER_BAR;
+    addDrumBar(events, DRUM_PATTERNS[recipe.drums[bar]], bar);
+    addPattern(events, recipe.sleigh[bar], 'sleigh', TRACK_BELLS, bar);
+    addKeysBar(events, recipe.keys[bar], chordA, chordB, barBeat);
+    addBassBar(events, recipe.bass[bar], chordA, chordB, barBeat);
+  }
+  return {id: id, label: recipe.label, color: recipe.color, bars: recipe.bars, eventsByBar: groupEventsByBar(events, recipe.bars)};
+}
+
+function buildAllSections(){
+  const sections = {};
+  for (const id of Object.keys(SECTION_RECIPES)){
+    sections[id] = buildSection(id);
+  }
+  return sections;
+}
+
+const SECTIONS = buildAllSections();
+/* SONG-END */
+
+/* ==========================================================================
+   SOUND
+   Everything is made in the browser. Drums and sleigh bells are worked out
+   once as short recordings; bass, keys and bells are played with oscillators.
+   ========================================================================== */
+
+const TRACK_LEVELS = [0.9, 0.5, 0.6, 0.7];
+const DRUM_LEVELS = {kick: 1, snare: 1, rim: 0.9, hat: 0.46, open: 0.4, crash: 0.45};
+const SLEIGH_LEVEL = 0.3;
+const BASS_LEVEL = 0.5;
+const KEYS_LEVEL = 0.34;
+const BELL_LEVEL = 0.16;
+const BELL_RING_SECONDS = 1.8;
+const OUTPUT_LEVEL = 0.92;           /* headroom, so the loudest moments stay clean */
+const BELL_ECHO_SECONDS = SECONDS_PER_BEAT * 0.75;
+const BELL_ECHO_FEEDBACK = 0.26;
+const BELL_ECHO_LEVEL = 0.2;
+const SWITCH_FADE_SECONDS = 0.015;
+const STOP_FADE_SECONDS = 0.012;
+const STOP_CUT_SECONDS = 0.06;       /* notes are cut once the stop fade has run its course */
+
+/* A real bell does not ring in neat whole-number overtones. These three give
+   the glockenspiel sound. */
+const BELL_PARTIALS = [
+  {ratio: 1,    level: 1,    decay: 0.34},
+  {ratio: 2.76, level: 0.42, decay: 0.2},
+  {ratio: 5.4,  level: 0.2,  decay: 0.07}
+];
+
+/* The numbers in these drum recipes are pitches in hertz, fade times in
+   seconds and loudness from 0 to 1. They were set by measuring the result. */
+function renderKick(rate){
+  const samples = new Float32Array(Math.floor(rate * 0.4));
+  let phase = 0;
+  for (let i = 0; i < samples.length; i++){
+    const time = i / rate;
+    /* starts as a knock near 280 Hz, which small speakers can play, and drops to a thump */
+    const pitch = 50 + 230 * Math.exp(-time / 0.02);
+    phase += 2 * Math.PI * pitch / rate;
+    const body = Math.sin(phase) + 0.3 * Math.sin(2 * phase);
+    samples[i] = body * Math.exp(-time / 0.12) * 0.8;
+  }
+  return samples;
+}
+
+/* Hiss with the low end taken out, fading at the given speed. */
+function renderHiss(rate, seconds, decay, random){
+  const samples = new Float32Array(Math.floor(rate * seconds));
+  let last = 0;
+  for (let i = 0; i < samples.length; i++){
+    const noise = random() * 2 - 1;
+    samples[i] = (noise - last) * 0.7 * Math.exp(-(i / rate) / decay);
+    last = noise;
+  }
+  return samples;
+}
+
+function renderSnare(rate, random){
+  const samples = renderHiss(rate, 0.24, 0.07, random);
+  for (let i = 0; i < samples.length; i++){
+    const time = i / rate;
+    const drumTone = Math.sin(2 * Math.PI * 190 * time) * Math.exp(-time / 0.05) * 0.55;
+    const ringTone = Math.sin(2 * Math.PI * 330 * time) * Math.exp(-time / 0.03) * 0.3;
+    samples[i] = samples[i] * 0.9 + drumTone + ringTone;
+  }
+  return samples;
+}
+
+function renderRim(rate, random){
+  const samples = renderHiss(rate, 0.07, 0.004, random);
+  for (let i = 0; i < samples.length; i++){
+    const time = i / rate;
+    const click = Math.sin(2 * Math.PI * 1700 * time) * Math.exp(-time / 0.008);
+    const wood = Math.sin(2 * Math.PI * 420 * time) * Math.exp(-time / 0.012) * 0.5;
+    samples[i] = samples[i] * 0.4 + click + wood;
+  }
+  return samples;
+}
+
+/* Sleigh bells: sixteen tiny bells, each a little out of tune and a little
+   late, which is what makes the jingle. */
+function renderSleigh(rate, random){
+  const samples = new Float32Array(Math.floor(rate * 0.32));
+  const bells = [];
+  for (let b = 0; b < 16; b++){
+    bells.push({
+      pitch: 2400 + random() * 6200,
+      decay: 0.035 + random() * 0.09,
+      level: 0.5 + random() * 0.5,
+      delay: random() * 0.024
+    });
+  }
+  for (let i = 0; i < samples.length; i++){
+    const time = i / rate;
+    let sum = 0;
+    for (const bell of bells){
+      const local = time - bell.delay;
+      if (local >= 0){
+        sum += Math.sin(2 * Math.PI * bell.pitch * local) * Math.exp(-local / bell.decay) * bell.level;
+      }
+    }
+    samples[i] = sum * 0.14;
+  }
+  return samples;
+}
+
+function toBuffer(ctx, samples){
+  const buffer = ctx.createBuffer(1, samples.length, ctx.sampleRate);
+  buffer.getChannelData(0).set(samples);
+  return buffer;
+}
+
+function makeSamples(ctx){
+  const rate = ctx.sampleRate;
+  const random = makeRandom(1225);
+  return {
+    kick: toBuffer(ctx, renderKick(rate)),
+    snare: toBuffer(ctx, renderSnare(rate, random)),
+    rim: toBuffer(ctx, renderRim(rate, random)),
+    hat: toBuffer(ctx, renderHiss(rate, 0.08, 0.018, random)),
+    open: toBuffer(ctx, renderHiss(rate, 0.32, 0.09, random)),
+    crash: toBuffer(ctx, renderHiss(rate, 1.3, 0.34, random)),
+    sleigh: toBuffer(ctx, renderSleigh(rate, random))
+  };
+}
+
+/* Rounds off anything too loud instead of letting it crackle, the way tape does. */
+function makeSoftClipCurve(){
+  const POINTS = 1024;
+  const DRIVE = 1.4;
+  const curve = new Float32Array(POINTS);
+  for (let i = 0; i < POINTS; i++){
+    const x = (i / (POINTS - 1)) * 2 - 1;
+    curve[i] = Math.tanh(DRIVE * x) / Math.tanh(DRIVE);
+  }
+  return curve;
+}
+
+function buildOutputChain(ctx){
+  const output = ctx.createGain();
+  const compressor = ctx.createDynamicsCompressor();
+  compressor.threshold.value = -16;
+  compressor.knee.value = 12;
+  compressor.ratio.value = 3;
+  compressor.attack.value = 0.008;
+  compressor.release.value = 0.18;
+  const softClip = ctx.createWaveShaper();
+  softClip.curve = makeSoftClipCurve();
+  const tone = ctx.createBiquadFilter();
+  tone.type = 'lowpass';
+  tone.frequency.value = 10500;
+  const trim = ctx.createGain();
+  trim.gain.value = OUTPUT_LEVEL;
+  /* the soft clip comes last before the trim, so nothing can leave louder than OUTPUT_LEVEL */
+  output.connect(compressor);
+  compressor.connect(tone);
+  tone.connect(softClip);
+  softClip.connect(trim);
+  trim.connect(ctx.destination);
+  return output;
+}
+
+/* One channel of the four-track: a level, an on/off switch, and a meter tap. */
+function buildTrackChannel(ctx, level, output){
+  const input = ctx.createGain();
+  input.gain.value = level;
+  const onOff = ctx.createGain();
+  const analyser = ctx.createAnalyser();
+  analyser.fftSize = 256;
+  input.connect(onOff);
+  onOff.connect(analyser);
+  analyser.connect(output);
+  return {input: input, onOff: onOff, analyser: analyser};
+}
+
+function addBellEcho(ctx, bellChannel){
+  const delay = ctx.createDelay(1);
+  delay.delayTime.value = BELL_ECHO_SECONDS;
+  const feedback = ctx.createGain();
+  feedback.gain.value = BELL_ECHO_FEEDBACK;
+  const wet = ctx.createGain();
+  wet.gain.value = BELL_ECHO_LEVEL;
+  bellChannel.input.connect(delay);
+  delay.connect(feedback);
+  feedback.connect(delay);
+  delay.connect(wet);
+  wet.connect(bellChannel.onOff);
+  return {feedback: feedback, wet: wet};
+}
+
+/* Builds the whole sound machine on a given audio context. */
+function buildEngine(ctx){
+  const output = buildOutputChain(ctx);
+  const channels = [];
+  for (let track = 0; track < TRACK_COUNT; track++){
+    channels.push(buildTrackChannel(ctx, TRACK_LEVELS[track], output));
+  }
+  const echo = addBellEcho(ctx, channels[TRACK_BELLS]);
+  return {ctx: ctx, output: output, channels: channels, echo: echo, samples: makeSamples(ctx), liveSources: []};
+}
+
+/* Remembers a sounding note so STOP can cut it off. */
+function rememberSource(engine, node, endTime){
+  engine.liveSources.push({node: node, endTime: endTime});
+}
+
+function playSample(engine, track, buffer, when, level){
+  const source = engine.ctx.createBufferSource();
+  source.buffer = buffer;
+  const gain = engine.ctx.createGain();
+  gain.gain.value = level;
+  source.connect(gain);
+  gain.connect(engine.channels[track].input);
+  source.start(when);
+  rememberSource(engine, source, when + buffer.duration);
+}
+
+function startOscillator(engine, type, hertz, when, stopAt, destination){
+  const oscillator = engine.ctx.createOscillator();
+  oscillator.type = type;
+  oscillator.frequency.value = hertz;
+  oscillator.connect(destination);
+  oscillator.start(when);
+  oscillator.stop(stopAt);
+  rememberSource(engine, oscillator, stopAt);
+  return oscillator;
+}
+
+function playBass(engine, when, midi, seconds, velocity){
+  const ctx = engine.ctx;
+  const hertz = midiToHz(midi);
+  const stopAt = when + seconds + 0.15;
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.value = 900;
+  filter.Q.value = 1;
+  const body = ctx.createGain();
+  body.gain.setValueAtTime(0, when);
+  body.gain.linearRampToValueAtTime(velocity * BASS_LEVEL, when + 0.008);
+  body.gain.setTargetAtTime(0, when + seconds, 0.03);
+  filter.connect(body);
+  body.connect(engine.channels[TRACK_BASS].input);
+  startOscillator(engine, 'sawtooth', hertz, when, stopAt, filter);
+  /* a second voice one octave up, so small phone speakers can carry the bass line */
+  const octaveUp = ctx.createGain();
+  octaveUp.gain.value = 0.5;
+  octaveUp.connect(filter);
+  startOscillator(engine, 'sine', hertz * 2, when, stopAt, octaveUp);
+}
+
+function playKeys(engine, when, notes, seconds, velocity){
+  const ctx = engine.ctx;
+  const peak = velocity * KEYS_LEVEL;
+  const stopAt = when + seconds + 0.35;
+  const body = ctx.createGain();
+  body.gain.setValueAtTime(0, when);
+  body.gain.linearRampToValueAtTime(peak, when + 0.006);
+  body.gain.setTargetAtTime(peak * 0.35, when + 0.006, 0.18);
+  body.gain.setTargetAtTime(0, when + seconds, 0.06);
+  body.connect(engine.channels[TRACK_KEYS].input);
+  const soften = ctx.createGain();
+  soften.gain.value = 0.35;
+  soften.connect(body);
+  for (const midi of notes){
+    const hertz = midiToHz(midi);
+    startOscillator(engine, 'sine', hertz, when, stopAt, body);
+    startOscillator(engine, 'triangle', hertz * 1.003, when, stopAt, soften);
+  }
+}
+
+function playBell(engine, when, midi, velocity){
+  const ctx = engine.ctx;
+  const hertz = midiToHz(midi);
+  for (const partial of BELL_PARTIALS){
+    const ring = ctx.createGain();
+    ring.gain.setValueAtTime(0, when);
+    ring.gain.linearRampToValueAtTime(velocity * BELL_LEVEL * partial.level, when + 0.003);
+    ring.gain.setTargetAtTime(0, when + 0.003, partial.decay);
+    ring.connect(engine.channels[TRACK_BELLS].input);
+    startOscillator(engine, 'sine', hertz * partial.ratio, when, when + BELL_RING_SECONDS, ring);
+  }
+}
+
+/* Plays one note or hit from the song at the given clock time. */
+function playEvent(engine, event, when){
+  if (event.voice === 'bell'){
+    playBell(engine, when, event.midi, event.velocity);
+  } else if (event.voice === 'keys'){
+    playKeys(engine, when, event.notes, event.beats * SECONDS_PER_BEAT, event.velocity);
+  } else if (event.voice === 'bass'){
+    playBass(engine, when, event.midi, event.beats * SECONDS_PER_BEAT, event.velocity);
+  } else if (event.voice === 'sleigh'){
+    playSample(engine, TRACK_BELLS, engine.samples.sleigh, when, event.velocity * SLEIGH_LEVEL);
+  } else {
+    playSample(engine, TRACK_DRUMS, engine.samples[event.voice], when, event.velocity * DRUM_LEVELS[event.voice]);
+  }
+}
+
+function scheduleBar(engine, sectionId, barIndex, barTime){
+  for (const event of SECTIONS[sectionId].eventsByBar[barIndex]){
+    playEvent(engine, event, barTime + event.beat * SECONDS_PER_BEAT);
+  }
+}
+
+/* Undoes the fade that STOP leaves behind, so the next PLAY is heard. */
+function openOutput(engine, when){
+  engine.output.gain.cancelScheduledValues(engine.ctx.currentTime);
+  engine.output.gain.setValueAtTime(1, when);
+}
+
+function setTrackSwitch(engine, track, isOn){
+  const gain = engine.channels[track].onOff.gain;
+  gain.setTargetAtTime(isOn ? 1 : 0, engine.ctx.currentTime, SWITCH_FADE_SECONDS);
+}
+
+/* Shuts one part of the bell echo until the given time, then puts it back. */
+function closeUntil(gain, now, reopenAt, usualLevel){
+  gain.cancelScheduledValues(now);
+  gain.setValueAtTime(0, now);
+  gain.setValueAtTime(usualLevel, reopenAt);
+}
+
+/* Empties the bell echo, so nothing left circling in it is heard on the next PLAY. */
+function flushBellEcho(engine){
+  const now = engine.ctx.currentTime;
+  const emptyBy = now + STOP_CUT_SECONDS + BELL_ECHO_SECONDS;
+  closeUntil(engine.echo.feedback.gain, now, emptyBy, BELL_ECHO_FEEDBACK);
+  closeUntil(engine.echo.wet.gain, now, emptyBy, BELL_ECHO_LEVEL);
+}
+
+/* Fades out fast, then cuts every note that is sounding or still waiting. */
+function silenceEngine(engine){
+  const now = engine.ctx.currentTime;
+  engine.output.gain.cancelScheduledValues(now);
+  engine.output.gain.setTargetAtTime(0, now, STOP_FADE_SECONDS);
+  for (const live of engine.liveSources){
+    try { live.node.stop(now + STOP_CUT_SECONDS); } catch (error) { /* it had already ended */ }
+  }
+  engine.liveSources.length = 0;
+  flushBellEcho(engine);
+}
+
+function forgetFinishedSources(engine){
+  const now = engine.ctx.currentTime;
+  engine.liveSources = engine.liveSources.filter(function isStillSounding(live){
+    return live.endTime > now;
+  });
+}
+
+/* ==========================================================================
+   PLAYER
+   Walks through the song order and hands the sound machine one bar at a time,
+   a moment before that bar is due.
+   ========================================================================== */
+
+const LOOKAHEAD_SECONDS = 0.35;     /* how far ahead bars are handed over */
+const SCHEDULER_TICK_MS = 60;
+const START_DELAY_SECONDS = 0.18;   /* gap between pressing PLAY and the first note */
+const OUTPUT_REOPEN_SECONDS = 0.09; /* STOP shuts the output; PLAY opens it again this soon, ahead of the first note */
+const RING_OUT_SECONDS = 2.2;       /* let the last chord fade before the PLAY key pops up */
+const STUCK_CHECK_MS = 1500;
+
+let engine = null;                  /* made on the first tap, because browsers require a tap before sound */
+let order = [];                     /* the song order: [{uid, id}] */
+let nextUid = 1;
+let trackOn = [true, true, true, true];
+let pickedUid = null;
+
+const player = {
+  on: false,
+  timerId: 0,
+  stuckTimerId: 0,
+  nextBarTime: 0,
+  blockUid: null,          /* the block being handed over now, or null when the song has run out */
+  blockIndex: 0,
+  sectionId: '',
+  bar: 0,
+  barsHandedOver: 0,
+  marks: [],               /* bar starts the screen still has to show */
+  endsAt: 0,
+  startedAt: 0
+};
+
+function indexOfUid(uid){
+  for (let i = 0; i < order.length; i++){
+    if (order[i].uid === uid) return i;
+  }
+  return -1;
+}
+
+function totalBarsInOrder(){
+  let bars = 0;
+  for (const block of order) bars += SECTIONS[block.id].bars;
+  return bars;
+}
+
+function getAudioContextMaker(){
+  return window.AudioContext || window.webkitAudioContext || null;
+}
+
+/* Phones mute web sound when the ringer switch is off unless the page says it
+   is playing music, the way a video does. */
+function askForMusicSession(){
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
+  } catch (error) { /* older phones do not have this */ }
+}
+
+/* Must run inside a tap. Returns false when this browser cannot make sound. */
+function wakeSound(){
+  const Maker = getAudioContextMaker();
+  if (!Maker) return false;
+  if (!engine){
+    askForMusicSession();
+    try {
+      engine = buildEngine(new Maker());
+    } catch (error) {
+      engine = null;        /* the phone refused; the card still opens, just without sound */
+      return false;
+    }
+    engine.ctx.onstatechange = onSoundClockChange;
+    for (let track = 0; track < TRACK_COUNT; track++){
+      engine.channels[track].onOff.gain.value = trackOn[track] ? 1 : 0;
+    }
+  }
+  if (engine.ctx.state !== 'running' && engine.ctx.resume){
+    const resumed = engine.ctx.resume();
+    if (resumed && resumed.catch) resumed.catch(function ignoreResumeError(){});
+  }
+  return true;
+}
+
+function pointPlayerAtBlock(index){
+  const block = order[index];
+  player.blockUid = block.uid;
+  player.blockIndex = index;
+  player.sectionId = block.id;
+  player.bar = 0;
+}
+
+/* Finds what comes next in the order as it stands now. If the part that was
+   playing has been cut, the part that slid into its row is next. */
+function moveToNextBlock(){
+  const currentIndex = indexOfUid(player.blockUid);
+  const nextIndex = currentIndex === -1 ? player.blockIndex : currentIndex + 1;
+  if (nextIndex >= order.length){
+    player.blockUid = null;
+    player.endsAt = player.nextBarTime + RING_OUT_SECONDS;
+  } else {
+    pointPlayerAtBlock(nextIndex);
+  }
+}
+
+/* True when the part being played has run out of bars, or was cut from the song. */
+function currentPartIsOver(){
+  return player.bar >= SECTIONS[player.sectionId].bars || indexOfUid(player.blockUid) === -1;
+}
+
+function handOverNextBar(){
+  scheduleBar(engine, player.sectionId, player.bar, player.nextBarTime);
+  player.marks.push({
+    time: player.nextBarTime,
+    uid: player.blockUid,
+    bar: player.bar,
+    barsInBlock: SECTIONS[player.sectionId].bars,
+    count: player.barsHandedOver + 1
+  });
+  player.barsHandedOver += 1;
+  player.nextBarTime += SECONDS_PER_BAR;
+  player.bar += 1;
+}
+
+/* Runs many times a second while the tape rolls. What comes next is only
+   decided a moment before it is due, so a part moved or cut in mid song is
+   heard in its new place from the very next bar line. */
+function schedulerTick(){
+  if (!player.on) return;
+  const now = engine.ctx.currentTime;
+  if (player.endsAt > 0 && now >= player.endsAt){
+    stopPlayback();
+    return;
+  }
+  forgetFinishedSources(engine);
+  while (player.blockUid !== null && player.nextBarTime < now + LOOKAHEAD_SECONDS){
+    if (currentPartIsOver()) moveToNextBlock();
+    if (player.blockUid !== null) handOverNextBar();
+  }
+}
+
+let screenLock = null;         /* the phone's promise to keep the screen on, once it gives one */
+let wantScreenAwake = false;
+
+/* Asks the phone not to dim or lock the screen while the tape rolls. The song
+   runs about a minute and phones lock after 30 seconds, which would stop it. */
+async function keepScreenAwake(){
+  wantScreenAwake = true;
+  if (screenLock || !navigator.wakeLock) return;
+  try {
+    const lock = await navigator.wakeLock.request('screen');
+    if (wantScreenAwake && !screenLock){
+      screenLock = lock;
+      lock.addEventListener('release', function forgetLock(){
+        if (screenLock === lock) screenLock = null;
+      });
+    } else {
+      lock.release().catch(function ignoreReleaseError(){});     /* the tape stopped, or a second ask got there first */
+    }
+  } catch (error) { /* low battery or an older phone: the screen may lock in mid song */ }
+}
+
+function letScreenSleep(){
+  wantScreenAwake = false;
+  if (!screenLock) return;
+  const lock = screenLock;
+  screenLock = null;
+  lock.release().catch(function ignoreReleaseError(){});
+}
+
+/* Points the player at the top of the song, due to start at the given time. */
+function rewindPlayer(startTime){
+  player.marks = [];
+  player.endsAt = 0;
+  player.barsHandedOver = 0;
+  player.startedAt = startTime;
+  player.nextBarTime = startTime;
+  pointPlayerAtBlock(0);
+}
+
+function startPlayback(){
+  if (player.on) stopPlayback();
+  if (!wakeSound()){
+    letScreenSleep();
+    showPlateMessage('This browser cannot play sound');
+    return;
+  }
+  keepScreenAwake();
+  const now = engine.ctx.currentTime;
+  openOutput(engine, now + OUTPUT_REOPEN_SECONDS);
+  rewindPlayer(now + START_DELAY_SECONDS);
+  player.on = true;
+  player.timerId = window.setInterval(schedulerTick, SCHEDULER_TICK_MS);
+  player.stuckTimerId = window.setTimeout(stopIfClockIsStuck, STUCK_CHECK_MS, now);
+  schedulerTick();
+  showCounter(0);
+  showPlaying(true);
+  startFrames();
+}
+
+/* Sound first, screen second: everything goes quiet before anything redraws. */
+function stopPlayback(){
+  if (!player.on) return;
+  player.on = false;
+  window.clearInterval(player.timerId);
+  window.clearTimeout(player.stuckTimerId);
+  silenceEngine(engine);
+  letScreenSleep();
+  player.marks = [];
+  showPlaying(false);
+}
+
+/* A phone call, Siri or the lock screen can pause the phone's sound in mid song. */
+function onSoundClockChange(){
+  const songHasBegun = player.on && engine.ctx.currentTime > player.startedAt;
+  if (songHasBegun && engine.ctx.state !== 'running'){
+    stopPlayback();
+    showPlateMessage('The sound was interrupted. Press PLAY');
+  }
+}
+
+/* If the browser never let the sound clock start, say so instead of sitting
+   there looking like it is playing. */
+function stopIfClockIsStuck(clockAtStart){
+  if (player.on && engine.ctx.currentTime <= clockAtStart){
+    stopPlayback();
+    showPlateMessage('Sound is blocked. Press PLAY again');
+  }
+}
+
+/* ==========================================================================
+   SAVED STATE
+   The song order and the track switches are kept on this phone only.
+   ========================================================================== */
+
+const STORAGE_KEY = 'fourtrack.v1';
+let memoryCopy = null;      /* used when the browser will not let the page save */
+
+function readSaved(){
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (error) { /* private mode, or the saved text was damaged */ }
+  return memoryCopy;
+}
+
+function writeSaved(){
+  memoryCopy = {order: order.map(function getId(block){ return block.id; }), on: trackOn.slice()};
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(memoryCopy));
+  } catch (error) { /* keep going with the copy in memory */ }
+}
+
+function isValidOrder(ids){
+  if (!Array.isArray(ids) || ids.length < 1 || ids.length > MAX_BLOCKS) return false;
+  return ids.every(function isKnownSection(id){ return Object.prototype.hasOwnProperty.call(SECTION_RECIPES, id); });
+}
+
+function isValidSwitches(switches){
+  if (!Array.isArray(switches) || switches.length !== TRACK_COUNT) return false;
+  return switches.every(function isTrueOrFalse(value){ return value === true || value === false; });
+}
+
+function makeBlocks(ids){
+  return ids.map(function makeBlock(id){ return {uid: nextUid++, id: id}; });
+}
+
+function loadState(){
+  const saved = readSaved();
+  order = makeBlocks(saved && isValidOrder(saved.order) ? saved.order : DEFAULT_ORDER);
+  trackOn = saved && isValidSwitches(saved.on) ? saved.on.slice() : [true, true, true, true];
+}
+
+function isHowItCame(){
+  const sameOrder = order.length === DEFAULT_ORDER.length && order.every(function matchesDefault(block, i){ return block.id === DEFAULT_ORDER[i]; });
+  const allOn = trackOn.every(function isOn(value){ return value; });
+  return sameOrder && allOn;
+}
+
+/* ==========================================================================
+   SCREEN
+   ========================================================================== */
+
+const METER_SEGMENTS = 12;
+const METER_HOT_FROM = 9;          /* segments from here up light amber, the top one red */
+const METER_FALL = 0.86;           /* how fast a meter drops back each frame */
+const METER_BOOST = 2.6;           /* so normal playing reaches the upper half of the meter */
+const PACK_RADIUS_FULL = 26;
+const PACK_RADIUS_EMPTY = 12;
+const REEL_SPEED = 2600;           /* tape speed: bigger turns the reels faster */
+const HINT_HIDES_ABOVE = 6;        /* the hint sits in rows 7 and 8, so it goes when a 7th part arrives */
+
+const blockElements = new Map();   /* uid -> its <li> */
+const meterLevels = [0, 0, 0, 0];
+const reelAngles = {left: 0, right: 0};
+let framesRunning = false;
+let lastFrameTime = 0;
+let shownMark = null;
+let plateMessageTimer = 0;
+let firstOrderShown = false;       /* labels made after the first draw get the print move */
+let meterSegments = [];            /* per track: its meter lights, top to bottom */
+const metersShown = [0, 0, 0, 0];  /* how many lights each meter is showing now */
+let reelParts = null;              /* the moving pieces of the tape in the deck */
+
+function screwMarkup(x, y){
+  return '<circle cx="' + x + '" cy="' + y + '" r="4" fill="#4a4b50"/>' +
+         '<path d="M' + (x - 2.6) + ' ' + (y - 1.2) + ' L' + (x + 2.6) + ' ' + (y + 1.2) + '" stroke="#1b1c1f" stroke-width="1.3"/>';
+}
+
+function hubMarkup(side, x, y){
+  let teeth = '';
+  for (let tooth = 0; tooth < 6; tooth++){
+    teeth += '<rect x="' + (x - 1.3) + '" y="' + (y - 10) + '" width="2.6" height="4.6" fill="#141516" transform="rotate(' + (tooth * 60) + ' ' + x + ' ' + y + ')"/>';
+  }
+  return '<g class="hub-' + side + '"><circle cx="' + x + '" cy="' + y + '" r="11" fill="#ebe3cf"/>' + teeth +
+         '<circle cx="' + x + '" cy="' + y + '" r="3.6" fill="#141516"/></g>';
+}
+
+/* Draws the cassette. The same drawing is used in the case, in the air and in
+   the deck, so each copy gets its own name for its clipping shapes. */
+function cassetteMarkup(name){
+  return '<svg viewBox="0 0 300 190" aria-hidden="true">' +
+    '<defs><clipPath id="' + name + '-label"><rect x="16" y="12" width="268" height="118" rx="7"/></clipPath>' +
+    '<clipPath id="' + name + '-window"><rect x="72" y="78" width="156" height="42" rx="7"/></clipPath></defs>' +
+    '<rect width="300" height="190" rx="11" fill="#26272b"/>' +
+    '<rect x="3.5" y="3.5" width="293" height="183" rx="8.5" fill="none" stroke="#3a3b40" stroke-width="1.5"/>' +
+    '<g clip-path="url(#' + name + '-label)">' +
+      '<rect x="16" y="12" width="268" height="118" fill="#ebe3cf"/>' +
+      '<rect x="16" y="12" width="268" height="27" fill="#c2302a"/>' +
+      '<rect x="16" y="42" width="268" height="3" fill="#d2a544"/>' +
+      '<rect x="16" y="48" width="268" height="3" fill="#1e4b3a"/>' +
+    '</g>' +
+    '<text x="28" y="30.5" font-family="Roboto Condensed, Avenir Next Condensed, Arial Narrow, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6" fill="#ebe3cf">SIDE A</text>' +
+    '<text x="272" y="30.5" text-anchor="end" font-family="Roboto Condensed, Avenir Next Condensed, Arial Narrow, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6" fill="#ebe3cf">C-25</text>' +
+    '<rect x="78" y="55.5" width="144" height="17" rx="2" fill="#19191b"/>' +
+    '<text x="150" y="67.6" text-anchor="middle" font-family="Arial Rounded MT Bold, Helvetica Neue, Roboto, Arial, sans-serif" font-size="9.6" font-weight="700" letter-spacing="1.5" fill="#f4f1e8">JINGLE BELLS</text>' +
+    '<rect x="72" y="78" width="156" height="42" rx="7" fill="#141516"/>' +
+    '<g clip-path="url(#' + name + '-window)">' +
+      '<circle class="pack-left" cx="108" cy="99" r="' + PACK_RADIUS_FULL + '" fill="#3b2a21"/>' +
+      '<circle class="pack-right" cx="192" cy="99" r="' + PACK_RADIUS_EMPTY + '" fill="#3b2a21"/>' +
+      hubMarkup('left', 108, 99) + hubMarkup('right', 192, 99) +
+    '</g>' +
+    '<rect x="72" y="78" width="156" height="42" rx="7" fill="none" stroke="#7a7566" stroke-width="2"/>' +
+    '<path d="M54 190 L64 139 L236 139 L246 190 Z" fill="#1b1c1f" stroke="#34353a" stroke-width="1.5"/>' +
+    '<circle cx="96" cy="167" r="6.5" fill="#0b0b0c"/><circle cx="204" cy="167" r="6.5" fill="#0b0b0c"/>' +
+    '<rect x="135" y="159" width="9" height="9" rx="1" fill="#0b0b0c"/><rect x="156" y="159" width="9" height="9" rx="1" fill="#0b0b0c"/>' +
+    screwMarkup(9, 9) + screwMarkup(291, 9) + screwMarkup(9, 181) + screwMarkup(291, 181) + screwMarkup(150, 149) +
+  '</svg>';
+}
+
+function toggleMarkup(){
+  return '<svg class="toggle" viewBox="0 0 44 70" aria-hidden="true">' +
+    '<circle cx="22" cy="35" r="13" fill="#b9b6aa" stroke="#55534b" stroke-width="1.6"/>' +
+    '<circle cx="22" cy="35" r="7.5" fill="#6f6d65"/>' +
+    '<g class="bat">' +
+      '<path d="M18.8 35 L16.6 9.5 Q16.6 4 22 4 Q27.4 4 27.4 9.5 L25.2 35 Z" fill="#f1ecdf" stroke="#55534b" stroke-width="1.3" stroke-linejoin="round"/>' +
+      '<path d="M19.6 11 Q19.6 7.4 22 7.2" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>' +
+    '</g>' +
+  '</svg>';
+}
+
+function buildTrackStrips(){
+  const holder = byId('tracks');
+  for (let track = 0; track < TRACK_COUNT; track++){
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'track';
+    button.dataset.track = String(track);
+    let segments = '';
+    for (let s = 0; s < METER_SEGMENTS; s++){
+      const fromBottom = METER_SEGMENTS - 1 - s;
+      const heat = fromBottom === METER_SEGMENTS - 1 ? ' peak' : (fromBottom >= METER_HOT_FROM ? ' hot' : '');
+      segments += '<i class="seg' + heat + '"></i>';
+    }
+    button.innerHTML = '<span class="tnum">' + (track + 1) + '</span><span class="tname">' + TRACK_NAMES[track] + '</span>' +
+      '<span class="lamp"></span><span class="meter">' + segments + '</span>' + toggleMarkup();
+    button.addEventListener('click', onTrackClick);
+    button.addEventListener('pointerdown', onTrackPointerDown);
+    button.addEventListener('pointerup', onTrackPointerUp);
+    button.addEventListener('pointercancel', onTrackPointerCancel);
+    holder.appendChild(button);
+    meterSegments.push(Array.from(button.querySelectorAll('.seg')));
+  }
+}
+
+function showTrackSwitches(){
+  const buttons = byId('tracks').children;
+  for (let track = 0; track < TRACK_COUNT; track++){
+    buttons[track].setAttribute('aria-pressed', trackOn[track] ? 'true' : 'false');
+    buttons[track].setAttribute('aria-label', 'Track ' + (track + 1) + ', ' + TRACK_NAMES[track].toLowerCase() + (trackOn[track] ? ', on' : ', off'));
+  }
+}
+
+function buildSlots(){
+  const list = byId('order');
+  for (let i = 0; i < MAX_BLOCKS; i++){
+    const slot = document.createElement('li');
+    slot.className = 'slot';
+    slot.style.setProperty('--i', String(i));
+    slot.setAttribute('aria-hidden', 'true');
+    slot.textContent = String(i + 1);
+    list.appendChild(slot);
+  }
+}
+
+function makeBlockElement(block){
+  const section = SECTIONS[block.id];
+  const item = document.createElement('li');
+  item.className = 'block';
+  item.dataset.uid = String(block.uid);
+  item.tabIndex = 0;
+  item.setAttribute('role', 'button');
+  item.innerHTML = '<span class="strip ' + section.color + '">' + section.label + '<i class="prog"></i></span>';
+  item.progressBar = item.querySelector('.prog');
+  item.addEventListener('pointerdown', onBlockPointerDown);
+  item.addEventListener('pointermove', onBlockPointerMove);
+  item.addEventListener('pointerup', onBlockPointerUp);
+  item.addEventListener('pointercancel', onBlockPointerCancel);
+  item.addEventListener('keydown', onBlockKeyDown);
+  return item;
+}
+
+/* A new label comes out left to right, like tape out of a label maker. */
+function playPrintMove(item){
+  if (prefersReducedMotion() || !item.animate) return;
+  item.firstChild.animate(
+    [{clipPath: 'inset(0 100% 0 0)'}, {clipPath: 'inset(0 0 0 0)'}],
+    {duration: 260, easing: 'steps(7, end)'}
+  );
+}
+
+/* A cut label peels away before it is removed. */
+function removeBlockElement(item){
+  if (prefersReducedMotion() || !item.animate){
+    item.remove();
+    return;
+  }
+  item.style.pointerEvents = 'none';
+  const peel = item.firstChild.animate(
+    [{transform: 'translate(0px, 0px) rotate(0deg)', opacity: 1}, {transform: 'translate(18%, 60%) rotate(9deg)', opacity: 0}],
+    {duration: 200, easing: 'ease-in', fill: 'forwards'}
+  );
+  peel.onfinish = function removeAfterPeel(){ item.remove(); };
+  peel.oncancel = peel.onfinish;
+}
+
+/* Puts every block of the song in its row, making labels for new ones. */
+function placeBlocks(){
+  const list = byId('order');
+  order.forEach(function placeBlock(block, index){
+    let item = blockElements.get(block.uid);
+    if (!item){
+      item = makeBlockElement(block);
+      blockElements.set(block.uid, item);
+      list.appendChild(item);
+      if (firstOrderShown) playPrintMove(item);
+    }
+    const isPicked = block.uid === pickedUid;
+    item.style.setProperty('--i', String(index));
+    item.classList.toggle('picked', isPicked);
+    item.setAttribute('aria-pressed', isPicked ? 'true' : 'false');
+    item.setAttribute('aria-label', SECTIONS[block.id].label.toLowerCase() + ', part ' + (index + 1) + ' of ' + order.length);
+  });
+}
+
+/* Takes away the labels of blocks that are no longer in the song. */
+function removeUnusedBlocks(){
+  const inUse = new Set(order.map(function getUid(block){ return block.uid; }));
+  for (const uid of Array.from(blockElements.keys())){
+    if (!inUse.has(uid)){
+      removeBlockElement(blockElements.get(uid));
+      blockElements.delete(uid);
+    }
+  }
+}
+
+/* The hint sits in rows 7 and 8, so it steps aside once those rows are needed. */
+function showHint(){
+  const hintFits = order.length <= HINT_HIDES_ABOVE;
+  byId('hint').classList.toggle('hidden', !hintFits);
+  byId('order').classList.toggle('with-hint', hintFits);
+}
+
+/* Makes the list on screen match the song order. */
+function showOrder(){
+  placeBlocks();
+  removeUnusedBlocks();
+  firstOrderShown = true;
+  showActionButtons();
+  showHint();
+  if (player.on) showCurrentBlock(shownMark);
+}
+
+function showActionButtons(){
+  const somethingPicked = pickedUid !== null && indexOfUid(pickedUid) !== -1;
+  byId('btnAgain').disabled = !somethingPicked || order.length >= MAX_BLOCKS;
+  byId('btnCut').disabled = !somethingPicked || order.length <= 1;
+  byId('btnReset').disabled = isHowItCame();
+}
+
+function buildCounter(){
+  const counter = byId('counter');
+  for (let d = 0; d < 3; d++){
+    const digit = document.createElement('span');
+    digit.className = 'digit';
+    let numbers = '';
+    for (let n = 0; n < 10; n++) numbers += '<b>' + n + '</b>';
+    digit.innerHTML = '<span class="roll" style="--n:0">' + numbers + '</span>';
+    counter.appendChild(digit);
+  }
+}
+
+function showCounter(count){
+  const rolls = byId('counter').querySelectorAll('.roll');
+  const text = String(clamp(count, 0, 999)).padStart(3, '0');
+  for (let d = 0; d < 3; d++){
+    rolls[d].style.setProperty('--n', text[d]);
+  }
+}
+
+function showPlaying(isPlaying){
+  byId('keyPlay').classList.toggle('down', isPlaying);
+  if (!isPlaying){
+    showCurrentBlock(null);
+    shownMark = null;
+  }
+}
+
+function showCurrentBlock(mark){
+  const slots = byId('order').querySelectorAll('.slot');
+  const index = mark ? indexOfUid(mark.uid) : -1;
+  slots.forEach(function lightSlot(slot, i){ slot.classList.toggle('lit', i === index); });
+  blockElements.forEach(function clearProgress(item, uid){
+    if (!mark || uid !== mark.uid) item.progressBar.style.transform = 'scaleX(0)';
+  });
+}
+
+/* A tiny bump on the playing label at the top of each bar. */
+function bumpBlock(uid){
+  const item = blockElements.get(uid);
+  if (!item || prefersReducedMotion() || !item.animate || item.classList.contains('dragging')) return;
+  item.firstChild.animate(
+    [{transform: 'scale(1)'}, {transform: 'scale(1.06)'}, {transform: 'scale(1)'}],
+    {duration: 160, easing: 'ease-out'}
+  );
+}
+
+function showProgress(mark, now){
+  const item = blockElements.get(mark.uid);
+  if (!item) return;
+  const barsDone = mark.bar + clamp((now - mark.time) / SECONDS_PER_BAR, 0, 1);
+  item.progressBar.style.transform = 'scaleX(' + (barsDone / mark.barsInBlock).toFixed(3) + ')';
+}
+
+/* Takes every bar start whose time has come and shows the newest one. */
+function showDueMarks(now){
+  let newest = null;
+  while (player.marks.length > 0 && player.marks[0].time <= now){
+    newest = player.marks.shift();
+  }
+  if (newest){
+    shownMark = newest;
+    showCurrentBlock(newest);
+    showCounter(newest.count);
+    bumpBlock(newest.uid);
+  }
+}
+
+function readMeterPeak(analyser, scratch){
+  analyser.getByteTimeDomainData(scratch);
+  let peak = 0;
+  for (let i = 0; i < scratch.length; i++){
+    const distance = Math.abs(scratch[i] - 128);
+    if (distance > peak) peak = distance;
+  }
+  return peak / 128;
+}
+
+const meterScratch = new Uint8Array(256);
+
+/* Lights a meter from the bottom up to the given count. */
+function lightMeter(track, litCount){
+  if (metersShown[track] === litCount) return;
+  metersShown[track] = litCount;
+  meterSegments[track].forEach(function lightSegment(segment, fromTop){
+    const fromBottom = METER_SEGMENTS - 1 - fromTop;
+    segment.classList.toggle('lit', fromBottom < litCount);
+  });
+}
+
+/* Reads how loud each track is right now and shows it. Returns true while any
+   meter still has a light on. */
+function showMeters(){
+  let anyLit = false;
+  for (let track = 0; track < TRACK_COUNT; track++){
+    /* only while the tape rolls: after STOP the bell echo is still dying away behind the closed output */
+    const peak = engine && player.on ? readMeterPeak(engine.channels[track].analyser, meterScratch) : 0;
+    meterLevels[track] = Math.max(Math.min(1, peak * METER_BOOST), meterLevels[track] * METER_FALL);
+    const litCount = Math.round(Math.sqrt(meterLevels[track]) * METER_SEGMENTS);
+    if (litCount > 0) anyLit = true;
+    lightMeter(track, litCount);
+  }
+  return anyLit;
+}
+
+/* Turns the reels and moves tape from the left reel to the right one. */
+function showReels(seconds, progress){
+  const leftRadius = PACK_RADIUS_FULL - (PACK_RADIUS_FULL - PACK_RADIUS_EMPTY) * progress;
+  const rightRadius = PACK_RADIUS_EMPTY + (PACK_RADIUS_FULL - PACK_RADIUS_EMPTY) * progress;
+  reelAngles.left += seconds * REEL_SPEED / leftRadius;
+  reelAngles.right += seconds * REEL_SPEED / rightRadius;
+  reelParts.packLeft.setAttribute('r', leftRadius.toFixed(2));
+  reelParts.packRight.setAttribute('r', rightRadius.toFixed(2));
+  reelParts.hubLeft.setAttribute('transform', 'rotate(' + (reelAngles.left % 360).toFixed(1) + ' 108 99)');
+  reelParts.hubRight.setAttribute('transform', 'rotate(' + (reelAngles.right % 360).toFixed(1) + ' 192 99)');
+}
+
+function songProgress(now){
+  const totalSeconds = totalBarsInOrder() * SECONDS_PER_BAR;
+  return clamp((now - player.startedAt) / totalSeconds, 0, 1);
+}
+
+/* One screen frame: playhead, counter, reels and meters. The frames stop
+   once the tape has stopped and the meters have fallen to nothing. */
+function drawFrame(frameTime){
+  const seconds = Math.min(0.1, (frameTime - lastFrameTime) / 1000);
+  lastFrameTime = frameTime;
+  if (player.on){
+    const now = engine.ctx.currentTime;
+    showDueMarks(now);
+    if (shownMark) showProgress(shownMark, now);
+    if (now >= player.startedAt) showReels(seconds, songProgress(now));
+  }
+  const metersStillLit = showMeters();
+  if (player.on || metersStillLit){
+    window.requestAnimationFrame(drawFrame);
+  } else {
+    framesRunning = false;
+  }
+}
+
+function startFrames(){
+  if (framesRunning) return;
+  framesRunning = true;
+  lastFrameTime = performance.now();
+  window.requestAnimationFrame(drawFrame);
+}
+
+const PLATE_MESSAGE_MS = 2800;
+
+/* Says something in the small print for a moment, then goes back to the version. */
+function showPlateMessage(text){
+  byId('badge').textContent = text;
+  byId('plate').classList.add('talking');
+  window.clearTimeout(plateMessageTimer);
+  plateMessageTimer = window.setTimeout(showBadgeVersion, PLATE_MESSAGE_MS);
+}
+
+/* ==========================================================================
+   TOUCH
+   ========================================================================== */
+
+const DRAG_START_PX = 7;     /* a finger has to travel this far before a tap becomes a drag */
+const DRAG_SCALE = 1.05;
+let drag = null;
+
+function measureRowPitch(){
+  const slots = byId('order').querySelectorAll('.slot');
+  return slots[1].getBoundingClientRect().top - slots[0].getBoundingClientRect().top;
+}
+
+function onBlockPointerDown(event){
+  if (drag || (event.pointerType === 'mouse' && event.button !== 0)) return;
+  const item = event.currentTarget;
+  const uid = Number(item.dataset.uid);
+  const fromIndex = indexOfUid(uid);
+  if (fromIndex === -1) return;
+  drag = {uid: uid, item: item, pointerId: event.pointerId, startY: event.clientY, fromIndex: fromIndex, toIndex: fromIndex, moved: false, pitch: measureRowPitch()};
+  try { item.setPointerCapture(event.pointerId); } catch (error) { /* capture is a nicety, not a need */ }
+}
+
+/* While one block is held, the others step aside to show where it would land. */
+function showDragGap(){
+  order.forEach(function shiftBlock(block, index){
+    if (block.uid === drag.uid) return;
+    let shown = index;
+    if (drag.fromIndex < drag.toIndex && index > drag.fromIndex && index <= drag.toIndex) shown = index - 1;
+    if (drag.fromIndex > drag.toIndex && index >= drag.toIndex && index < drag.fromIndex) shown = index + 1;
+    blockElements.get(block.uid).style.setProperty('--i', String(shown));
+  });
+}
+
+function onBlockPointerMove(event){
+  if (!drag || event.pointerId !== drag.pointerId) return;
+  const travelled = event.clientY - drag.startY;
+  if (!drag.moved && Math.abs(travelled) < DRAG_START_PX) return;
+  drag.moved = true;
+  drag.item.classList.add('dragging');
+  const lastRowY = (order.length - 1) * drag.pitch;
+  const y = clamp(drag.fromIndex * drag.pitch + travelled, -drag.pitch * 0.4, lastRowY + drag.pitch * 0.4);
+  drag.item.style.transform = 'translateY(' + y.toFixed(1) + 'px) scale(' + DRAG_SCALE + ')';
+  drag.toIndex = clamp(Math.round(y / drag.pitch), 0, order.length - 1);
+  showDragGap();
+}
+
+/* Moves the held block to where it was let go. The order may have changed
+   under the finger (another finger pressed CUT), so its place is looked up again. */
+function dropDraggedBlock(){
+  const fromIndex = indexOfUid(drag.uid);
+  if (fromIndex === -1) return;
+  const moved = order.splice(fromIndex, 1)[0];
+  order.splice(clamp(drag.toIndex, 0, order.length), 0, moved);
+  writeSaved();
+}
+
+/* Lets go of the held block so it slides into its slot. */
+function releaseDragLook(){
+  drag.item.classList.remove('dragging');
+  void drag.item.offsetWidth;          /* makes the browser notice the class change before the slide */
+  drag.item.style.transform = '';
+}
+
+function onBlockPointerUp(event){
+  if (!drag || event.pointerId !== drag.pointerId) return;
+  const finished = drag;
+  if (finished.moved){
+    dropDraggedBlock();
+    releaseDragLook();
+  } else {
+    pickedUid = pickedUid === finished.uid ? null : finished.uid;
+  }
+  drag = null;
+  showOrder();
+}
+
+function onBlockPointerCancel(event){
+  if (!drag || event.pointerId !== drag.pointerId) return;
+  if (drag.moved) releaseDragLook();
+  drag = null;
+  showOrder();
+}
+
+function moveBlockBy(uid, step){
+  const index = indexOfUid(uid);
+  const target = index + step;
+  if (index === -1 || target < 0 || target >= order.length) return;
+  const moved = order.splice(index, 1)[0];
+  order.splice(target, 0, moved);
+  writeSaved();
+  showOrder();
+}
+
+function onBlockKeyDown(event){
+  const uid = Number(event.currentTarget.dataset.uid);
+  if (event.key === 'ArrowUp'){ moveBlockBy(uid, -1); event.preventDefault(); }
+  if (event.key === 'ArrowDown'){ moveBlockBy(uid, 1); event.preventDefault(); }
+  if (event.key === 'Enter' || event.key === ' '){
+    pickedUid = pickedUid === uid ? null : uid;
+    showOrder();
+    event.preventDefault();
+  }
+}
+
+function onAgainClick(){
+  const index = indexOfUid(pickedUid);
+  if (index === -1 || order.length >= MAX_BLOCKS) return;
+  order.splice(index + 1, 0, {uid: nextUid++, id: order[index].id});
+  writeSaved();
+  showOrder();
+}
+
+function onCutClick(){
+  const index = indexOfUid(pickedUid);
+  if (index === -1 || order.length <= 1) return;
+  order.splice(index, 1);
+  pickedUid = null;
+  writeSaved();
+  showOrder();
+}
+
+function onResetClick(){
+  const wasRolling = player.on;
+  order = makeBlocks(DEFAULT_ORDER);
+  trackOn = [true, true, true, true];
+  pickedUid = null;
+  if (engine){
+    for (let track = 0; track < TRACK_COUNT; track++) setTrackSwitch(engine, track, true);
+  }
+  writeSaved();
+  showOrder();
+  showTrackSwitches();
+  if (wasRolling) startPlayback();     /* every label is new, so the tape starts over from the top */
+}
+
+const FLICK_PX = 12;                   /* a finger sliding this far along a track flips its switch that way */
+const FLICK_TAP_GUARD_MS = 400;        /* the tap a phone may send right after a flick is ignored for this long */
+let flick = null;
+let ignoreTrackTapsUntil = 0;
+
+function setTrack(track, isOn){
+  if (trackOn[track] === isOn) return;
+  trackOn[track] = isOn;
+  if (engine) setTrackSwitch(engine, track, isOn);
+  writeSaved();
+  showTrackSwitches();
+  showActionButtons();
+}
+
+function onTrackClick(event){
+  if (performance.now() < ignoreTrackTapsUntil) return;
+  const track = Number(event.currentTarget.dataset.track);
+  setTrack(track, !trackOn[track]);
+}
+
+function onTrackPointerDown(event){
+  flick = {track: Number(event.currentTarget.dataset.track), pointerId: event.pointerId, startY: event.clientY};
+}
+
+/* The switches look like they can be flicked, so they can: up is on, down is off. */
+function onTrackPointerUp(event){
+  if (!flick || event.pointerId !== flick.pointerId) return;
+  const travelled = event.clientY - flick.startY;
+  const track = flick.track;
+  flick = null;
+  if (Math.abs(travelled) < FLICK_PX) return;      /* a plain tap: the click flips the switch */
+  ignoreTrackTapsUntil = performance.now() + FLICK_TAP_GUARD_MS;
+  setTrack(track, travelled < 0);
+}
+
+function onTrackPointerCancel(){
+  flick = null;
+}
+
+/* ==========================================================================
+   OPENING AND CLOSING THE CASE
+   ========================================================================== */
+
+const LID_OPEN_MS = 520;
+const TAPE_FLIGHT_MS = 640;
+let caseIsOpening = false;
+let lidMove = null;
+
+function setScene(name){
+  byId('stage').dataset.scene = name;
+  byId('cover').inert = name !== 'cover';
+  byId('deck').inert = name !== 'deck';
+}
+
+function centerOf(rect){
+  return {x: rect.left + rect.width / 2, y: rect.top + rect.height / 2};
+}
+
+/* Swings the lid open on its hinge. */
+function openLid(){
+  lidMove = byId('lid').animate(
+    [{transform: 'rotateY(0deg)'}, {transform: 'rotateY(-118deg)'}],
+    {duration: LID_OPEN_MS, easing: 'cubic-bezier(.5,.05,.3,1)', fill: 'forwards'}
+  );
+  return lidMove.finished;
+}
+
+/* Lifts the tape out of the tray and sets it down in the deck, turning it
+   from upright to flat on the way. */
+function flyTapeToDeck(){
+  const trayTape = byId('trayTape');
+  const seat = byId('tapeSeat');
+  const from = trayTape.getBoundingClientRect();
+  const to = seat.getBoundingClientRect();
+  const fromCenter = centerOf(from);
+  const toCenter = centerOf(to);
+  const flyer = document.createElement('div');
+  flyer.className = 'flying-tape';
+  flyer.innerHTML = cassetteMarkup('flying');
+  flyer.style.width = from.height + 'px';       /* the tray tape is turned on its side, so its long edge is its height */
+  flyer.style.left = fromCenter.x + 'px';
+  flyer.style.top = fromCenter.y + 'px';
+  byId('stage').appendChild(flyer);
+  trayTape.style.visibility = 'hidden';
+  const grow = to.width / from.height;
+  const move = flyer.animate(
+    [
+      {transform: 'translate(-50%, -50%) translate(0px, 0px) rotate(90deg) scale(1)'},
+      {transform: 'translate(-50%, -50%) translate(' + (toCenter.x - fromCenter.x) + 'px, ' + (toCenter.y - fromCenter.y) + 'px) rotate(0deg) scale(' + grow + ')'}
+    ],
+    {duration: TAPE_FLIGHT_MS, easing: 'cubic-bezier(.5,0,.2,1.12)', fill: 'forwards'}
+  );
+  return move.finished.then(function landTape(){ flyer.remove(); });
+}
+
+async function playOpeningMove(){
+  if (prefersReducedMotion() || !byId('lid').animate){
+    setScene('deck');
+    return;
+  }
+  await openLid();
+  byId('deck').classList.add('tape-arriving');
+  setScene('deck');
+  await flyTapeToDeck();
+  byId('deck').classList.remove('tape-arriving');
+}
+
+function closeCase(){
+  if (lidMove){
+    lidMove.cancel();
+    lidMove = null;
+  }
+  byId('trayTape').style.visibility = '';
+  byId('deck').classList.remove('tape-arriving');
+  setScene('cover');
+}
+
+/* The one tap that opens the card: wake the sound, open the case, play. */
+async function onCaseClick(){
+  if (caseIsOpening) return;
+  caseIsOpening = true;
+  wakeSound();
+  keepScreenAwake();
+  try {
+    await playOpeningMove();
+  } catch (error) {
+    byId('deck').classList.remove('tape-arriving');
+    setScene('deck');
+  }
+  caseIsOpening = false;
+  if (byId('stage').dataset.scene === 'deck'){
+    startPlayback();
+  } else {
+    letScreenSleep();
+  }
+}
+
+function onCaseKeyDown(event){
+  if (event.key === 'Enter' || event.key === ' '){
+    event.preventDefault();
+    onCaseClick();
+  }
+}
+
+function onPlayClick(){
+  startPlayback();
+}
+
+function onStopClick(){
+  stopPlayback();
+  showCounter(0);
+}
+
+function onEjectClick(){
+  stopPlayback();
+  showCounter(0);
+  closeCase();
+}
+
+function onPageHidden(){
+  if (document.hidden) stopPlayback();
+}
+
+/* ==========================================================================
+   VERSION CHECK
+   The small print on the plate shows which build this is. Tapping it looks
+   for a newer one and loads it.
+   ========================================================================== */
+
+const BUILD = document.querySelector('meta[name="build"]').content;
+const RELOAD_GUARD_KEY = 'fourtrack.reloadedFor';
+
+/* "v1.0 · Dec 25 2026" is shown without the year. */
+function shortBuild(){
+  return BUILD.replace(/ \d{4}$/, '');
+}
+
+function showBadgeVersion(){
+  byId('plate').classList.remove('talking');
+  byId('badge').textContent = shortBuild();
+}
+
+function readReloadGuard(){
+  try { return window.sessionStorage.getItem(RELOAD_GUARD_KEY); } catch (error) { return null; }
+}
+
+function writeReloadGuard(build){
+  try { window.sessionStorage.setItem(RELOAD_GUARD_KEY, build); } catch (error) { /* no guard, so no automatic reload */ }
+}
+
+/* Asks the server for this page again, skipping every cache, and reads its build. */
+async function fetchLiveBuild(){
+  const response = await fetch(window.location.pathname + '?fresh=' + Date.now(), {cache: 'no-store'});
+  if (!response.ok) throw new Error('page not reachable');
+  const found = /<meta name="build" content="([^"]+)"/.exec(await response.text());
+  if (!found) throw new Error('no build stamp found');
+  return found[1];
+}
+
+function loadBuild(build){
+  writeReloadGuard(build);
+  if (readReloadGuard() !== build) return false;      /* cannot remember the reload, so do not risk a loop */
+  window.location.replace(window.location.pathname + '?v=' + encodeURIComponent(build));
+  return true;
+}
+
+async function checkForNewerBuild(tellResult){
+  try {
+    const liveBuild = await fetchLiveBuild();
+    if (liveBuild === BUILD){
+      if (tellResult) showPlateMessage('You have the newest version');
+    } else if (readReloadGuard() !== liveBuild || tellResult){
+      stopPlayback();
+      if (!loadBuild(liveBuild) && tellResult) showPlateMessage('Newer version found. Reload the page');
+    }
+  } catch (error) {
+    if (tellResult) showPlateMessage('Could not check');
+  }
+}
+
+function onBadgeClick(){
+  showPlateMessage('Checking');
+  checkForNewerBuild(true);
+}
+
+/* ==========================================================================
+   START-UP
+   ========================================================================== */
+
+function putTapesInPlace(){
+  byId('trayTape').innerHTML = cassetteMarkup('tray');
+  const seat = byId('tapeSeat');
+  seat.innerHTML = cassetteMarkup('deck');
+  reelParts = {
+    packLeft: seat.querySelector('.pack-left'),
+    packRight: seat.querySelector('.pack-right'),
+    hubLeft: seat.querySelector('.hub-left'),
+    hubRight: seat.querySelector('.hub-right')
+  };
+}
+
+function connectButtons(){
+  byId('case').addEventListener('click', onCaseClick);
+  byId('case').addEventListener('keydown', onCaseKeyDown);
+  byId('keyPlay').addEventListener('click', onPlayClick);
+  byId('keyStop').addEventListener('click', onStopClick);
+  byId('keyEject').addEventListener('click', onEjectClick);
+  byId('btnAgain').addEventListener('click', onAgainClick);
+  byId('btnCut').addEventListener('click', onCutClick);
+  byId('btnReset').addEventListener('click', onResetClick);
+  byId('badge').addEventListener('click', onBadgeClick);
+  document.addEventListener('visibilitychange', onPageHidden);
+  /* iPhones only show a button's pressed look when the page listens for touches */
+  document.addEventListener('touchstart', function letPressedLookShow(){}, {passive: true});
+  window.addEventListener('pagehide', stopPlayback);
+}
+
+function startUp(){
+  loadState();
+  putTapesInPlace();
+  buildSlots();
+  buildTrackStrips();
+  buildCounter();
+  showOrder();
+  showTrackSwitches();
+  showBadgeVersion();
+  byId('coverBuild').textContent = shortBuild();
+  setScene('cover');
+  connectButtons();
+  if (window.location.protocol.indexOf('http') === 0) checkForNewerBuild(false);
+}
+
+startUp();
+</script>
+</body>
+</html>
