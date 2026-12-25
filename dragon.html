@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="build" content="1.3">
-<!-- v1.3, Dec 25 2026. A gift, so no version badge shows on the page. -->
+<meta name="build" content="1.4">
+<!-- v1.4, Dec 25 2026. A gift, so no version badge shows on the page. -->
 <title>For Bill</title>
 <meta name="description" content="Bill, hop on.">
 <link rel="canonical" href="https://motbuchanan.github.io/DecisionDeck/dragon.html">
@@ -19,6 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style>
+@font-face{font-family:'Pen';font-display:swap;src:url(dragon-hand.woff2) format('woff2')}
 @font-face{font-family:'Archivo';font-weight:100 900;font-display:swap;src:url(archivo.woff2) format('woff2')}
 :root{--sign-green:#0b6b4a;--sign-yellow:#f6c21c;--ink:#181a1c;
   --safe-b:env(safe-area-inset-bottom,0px);--safe-l:env(safe-area-inset-left,0px);--safe-r:env(safe-area-inset-right,0px)}
@@ -39,14 +40,36 @@ html,body{margin:0;height:100%;overflow:hidden;background:#5d7089;color:#fff;
 #start svg{width:clamp(56px,17vw,76px);height:auto;flex:none}
 #start span{font-weight:800;font-size:clamp(24px,7.4vw,36px);line-height:1.05;text-align:left}
 
-/* green highway sign: the note */
-#note{max-width:460px;padding:20px 24px;background:var(--sign-green);border-radius:16px;
-  box-shadow:inset 0 0 0 4px var(--sign-green),inset 0 0 0 7px #fff,0 10px 30px rgba(16,28,44,.5)}
-#note h1{margin:0;font-weight:800;font-size:clamp(24px,7.2vw,38px);line-height:1.05}
-#note p{margin:4px 0 0;font-weight:500;font-size:clamp(17px,4.8vw,21px);line-height:1.35}
-#note .from{font-weight:800}
-#again{margin-top:16px;min-height:48px;padding:0 20px;font:inherit;font-weight:700;font-size:17px;color:var(--sign-green);background:#fff;border:0;border-radius:8px;cursor:pointer}
-#again:active{background:#cfe6dc}
+/* the postcard: a big-letter front, a written back */
+#note{max-width:min(600px,calc((100vh - 120px) * 1.1));display:flex;flex-direction:column;align-items:center;gap:16px;perspective:1400px;transform:none;transition:none}
+#card{position:relative;width:100%;aspect-ratio:7/5;transform-style:preserve-3d;cursor:pointer;container-type:inline-size;
+  transition:transform .9s cubic-bezier(.45,.05,.3,1)}
+#card.turned{transform:rotateY(180deg)}
+#note.show #drop{animation:drop 1.1s cubic-bezier(.2,.75,.25,1) both}
+#drop{width:100%;transform-style:preserve-3d}
+@keyframes drop{from{transform:translateY(90vh) rotateZ(-38deg) rotateX(50deg)}70%{transform:translateY(-3%) rotateZ(2.5deg)}to{transform:rotateZ(-1.5deg)}}
+.side{position:absolute;inset:0;width:100%;height:100%;border-radius:1.6cqw;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 12px 34px rgba(4,10,24,.6)}
+#front{display:block;background:#27425f}
+#back{transform:rotateY(180deg);color:#22304a;background:#e9f0f8;
+  border:2.4cqw solid;border-image:repeating-linear-gradient(135deg,#b3261e 0 3.4cqw,#f4f8fc 3.4cqw 5.2cqw,#0b6b4a 5.2cqw 8.6cqw,#f4f8fc 8.6cqw 10.4cqw) 12}
+#back::before{content:'';position:absolute;left:60%;top:8%;bottom:8%;width:2px;background:#9fb0c6}
+#words{position:absolute;left:4%;top:32%;width:52%;white-space:nowrap;font-family:'Pen','Archivo',cursive;color:#1d3f8f;transform:rotate(-2.5deg)}
+#words h1,#words p{margin:0;font-weight:400;line-height:1;clip-path:inset(-20% 100% -20% 0)}
+#words h1{font-size:8cqw}
+#words p{margin-top:2.6cqw;font-size:6.5cqw}
+#words .from{margin-top:1.6cqw;font-size:12cqw;padding-left:42%}
+#card.turned #words>*{clip-path:inset(-20% -10% -20% 0);transition:clip-path .8s linear .75s}
+#card.turned #words p{transition-delay:1.65s}
+#card.turned #words .from{transition-delay:2.5s}
+#stamp{position:absolute;right:4.5%;top:7%;width:21%;padding:1.3cqw;background:radial-gradient(circle,#e9f0f8 .62cqw,transparent .66cqw) -1cqw -1cqw/2cqw 2cqw,#fff;filter:drop-shadow(0 1px 1.5px rgba(20,34,60,.45))}
+#stamp canvas{display:block;width:100%}
+#postmark{position:absolute;right:13%;top:4%;width:39%;transform:rotate(-7deg);opacity:.8;mix-blend-mode:multiply}
+#card.turned #postmark{animation:thump .3s cubic-bezier(.3,0,.6,1) 3.4s backwards}
+@keyframes thump{from{transform:rotate(-16deg) scale(2.2);opacity:0}}
+#to{position:absolute;left:64%;right:4%;bottom:12%;margin:0;font-family:'Pen','Archivo',cursive;font-size:6.4cqw;line-height:1;color:#1d3f8f}
+#to span{display:block;padding:1.6cqw 0 .6cqw;border-bottom:2px solid #9fb0c6}
+#again{min-height:48px;padding:0 24px;font:inherit;font-weight:800;font-size:17px;color:var(--ink);background:var(--sign-yellow);border:0;border-radius:10px;cursor:pointer;box-shadow:inset 0 0 0 3px var(--sign-yellow),inset 0 0 0 5px var(--ink),0 6px 18px rgba(4,10,24,.5)}
+#again:active{transform:translateY(3px)}
 
 /* sound on and off */
 #sound{position:fixed;z-index:3;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + var(--safe-r));width:48px;height:48px;padding:8px;color:var(--ink);background:var(--sign-yellow);border:0;border-radius:10px;box-shadow:inset 0 0 0 2px var(--sign-yellow),inset 0 0 0 4px var(--ink);cursor:pointer;display:none}
@@ -66,8 +89,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#5d7089;color:#fff;
 #seek::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:6px solid #b3261e}
 #credit{position:fixed;z-index:2;right:calc(8px + var(--safe-r));bottom:calc(4px + var(--safe-b));margin:0;font-size:11px;color:#fff;text-shadow:0 1px 3px #16263a;pointer-events:none}
 button:focus-visible,#seek:focus-visible{outline:3px solid #fff;outline-offset:3px}
-@media (max-height:480px){#start{margin-right:0}#note{margin-left:auto;margin-right:0;max-width:340px;padding:16px 20px}#note h1{font-size:26px}#note p{font-size:16px;margin-top:4px}#again{margin-top:8px}}
-@media (prefers-reduced-motion:reduce){.panel,.panel.show{transition:none}}
+@media (max-height:480px){#sound{right:auto;left:calc(12px + var(--safe-l))}#start{margin-right:0}#note{margin-right:0;bottom:calc(14px + var(--safe-b));gap:8px;max-width:min(46vw,calc((100vh - 90px) * 1.3))}}
+@media (prefers-reduced-motion:reduce){.panel,.panel.show,#card,#card.turned #words>*{transition:none}#note.show #drop,#card.turned #postmark{animation:none}}
 </style>
 </head>
 <body>
@@ -79,8 +102,19 @@ button:focus-visible,#seek:focus-visible{outline:3px solid #fff;outline-offset:3
 </button>
 
 <section id="note" class="panel" aria-live="polite">
-  <h1>Merry Christmas, Bill</h1>
-  <p>Thinking of you today. <span class="from">Mot</span></p>
+  <div id="drop"><div id="card" role="button" tabindex="0" aria-label="Postcard. Tap to turn it over.">
+    <canvas id="front" class="side" width="1400" height="1000"></canvas>
+    <div id="back" class="side">
+      <div id="words">
+        <h1>Merry Christmas,<br>Bill!</h1>
+        <p>Thinking of you today.</p>
+        <p class="from">Mot</p>
+      </div>
+      <div id="stamp"><canvas id="stampart" width="300" height="360"></canvas></div>
+      <canvas id="postmark" width="820" height="360"></canvas>
+      <p id="to"><span>Teacher Bill</span><span>Akron, Ohio</span></p>
+    </div>
+  </div></div>
   <button id="again">Take the long way</button>
 </section>
 
@@ -4685,7 +4719,7 @@ const roadBox = {
 // The road runs corner to corner. Tall screens look up its length, wide screens look across it.
 function placeWholeCamera() {
   const halfTall = Math.tan(camera.fov * Math.PI / 360), halfWide = halfTall * camera.aspect, tall = camera.aspect < 1;
-  const distance = state.zoom * (tall ? Math.max(roadBox.radius / (halfTall * .74), ROAD_SIDEWAYS / halfWide)
+  const distance = state.zoom * (tall ? Math.max(roadBox.radius / (halfTall * .6), ROAD_SIDEWAYS / halfWide)
                                       : Math.max(roadBox.radius / (halfWide * .72), ROAD_SIDEWAYS / (halfTall * .8)));
   const around = (tall ? .8 : -.77) + state.turn + Math.sin(state.clock * .07) * .1, lift = clamp(1.02 + state.tilt, .25, 1.5);
   whole.look.set(roadBox.x, 600, roadBox.z);
@@ -4696,7 +4730,7 @@ const ROAD_SIDEWAYS = 2500;        // half the road's spread across its long dir
 // Slides the picture off center so the note does not sit on top of the road.
 function shiftPicture(amount) {
   const w = window.innerWidth, h = window.innerHeight, sideways = h <= 480;
-  camera.setViewOffset(w, h, sideways ? amount * w * .24 : 0, sideways ? 0 : amount * h * .17, w, h);
+  camera.setViewOffset(w, h, sideways ? amount * w * .27 : 0, sideways ? 0 : amount * h * .215, w, h);
 }
 
 function howHigh() {
@@ -4743,6 +4777,7 @@ function beginQuickRide() {
 }
 
 function beginLongRide() {
+  clearTimeout(flipTimer);
   playLongSong();
   Object.assign(state, { phase: 'riding', rideSecond: 0, flySecond: 0, turn: 0, tilt: 0, zoom: 1 });
   showOnly('ride');
@@ -4858,7 +4893,7 @@ function advanceQuick(seconds) {
     rollForward(seconds);
     state.launchMeters = metersAtSecond(state.rideSecond);
   }
-  if (state.quickSecond >= QUICK_NOTE_SECOND) showOnly('note');
+  if (state.quickSecond >= QUICK_NOTE_SECOND) showPostcard();
 }
 
 function nightfall() {
@@ -4881,11 +4916,12 @@ function advance(seconds) {
   }
   if (state.phase === 'flying') {
     state.flySecond += seconds;
-    if (state.flySecond >= NOTE_DELAY_SECONDS) showOnly('note');
+    if (state.flySecond >= NOTE_DELAY_SECONDS) showPostcard();
   }
 }
 
-function drawFrame() {
+// Puts everything where it belongs for this moment, without drawing it.
+function setStage() {
   const racing = state.phase === 'quick' && raceSecond() > 0;
   const meters = racing ? raceMeters() : metersAtSecond(state.rideSecond);
   poseRider(meters);
@@ -4894,7 +4930,11 @@ function drawFrame() {
   lightUniforms.ridden.value = state.phase === 'waiting' ? -100 : meters + (meters >= ROAD_LENGTH - 1 ? 100 : 0);
   lightUniforms.time.value = snowUniforms.time.value = state.clock;
   setTimeOfDay(nightfall());
-  updateSlider(meters);
+  return meters;
+}
+
+function drawFrame() {
+  updateSlider(setStage());
   renderer.render(scene, camera);
 }
 
@@ -4904,6 +4944,261 @@ function tick(now) {
   lastTick = now;
   drawFrame();
   requestAnimationFrame(tick);
+}
+
+/* ---------- the postcard ----------
+   Every picture on it is a photo of this same 3D scene, taken while the start sign is up. */
+const FLIP_AFTER_MS = 3000;
+const LETTERS = [
+  { letter: 'D', second: 12, turn: 2.4, tilt: -.42, zoom: .2 },
+  { letter: 'R', second: 77, turn: 0, tilt: 0, zoom: .55 },
+  { letter: 'A', second: 47, turn: 2.7, tilt: -.44, zoom: .17 },
+  { letter: 'G', second: 88, turn: 0, tilt: .1, zoom: .7 },
+  { letter: 'O', second: 22.6, turn: 2.6, tilt: -.42, zoom: .17 },
+  { letter: 'N', second: 60, turn: 0, tilt: 0, zoom: .6 }
+];
+const STAMP_VIEW = { second: .4, turn: .1, tilt: -.06, zoom: .86 };
+
+// Draws the scene from one spot into a corner of the screen canvas and copies it out before it is ever shown.
+function takePhoto(view, width, height) {
+  const kept = { ...state }, screen = renderer.domElement, sharp = renderer.getPixelRatio();
+  const scale = Math.min(1, screen.width / width, screen.height / height), w = Math.floor(width * scale), h = Math.floor(height * scale);
+  Object.assign(state, { phase: 'riding', rideSecond: view.second, turn: view.turn, tilt: view.tilt, zoom: view.zoom });
+  setStage();
+  camera.clearViewOffset();
+  camera.aspect = width / height;
+  camera.fov = 40;
+  camera.updateProjectionMatrix();
+  lightUniforms.pixels.value = snowUniforms.pixels.value = h / (2 * Math.tan(camera.fov * Math.PI / 360));
+  renderer.setViewport(0, 0, w / sharp, h / sharp);
+  renderer.render(scene, camera);
+  const photo = document.createElement('canvas');
+  photo.width = width;
+  photo.height = height;
+  photo.getContext('2d').drawImage(screen, 0, screen.height - h, w, h, 0, 0, width, height);
+  Object.assign(state, kept);
+  fitScreen();
+  return photo;
+}
+
+// The real road, laid on its side, as points between 0 and 1 across and centered up and down.
+function roadOnItsSide(everyNth) {
+  const first = road[0], last = road[road.length - 1], span = Math.hypot(last.x - first.x, last.z - first.z);
+  const ux = (last.x - first.x) / span, uz = (last.z - first.z) / span;
+  return road.filter((_, i) => i % everyNth === 0).map(p => {
+    const dx = p.x - first.x, dz = p.z - first.z;
+    return { across: (dx * ux + dz * uz) / span, up: (dz * ux - dx * uz) / span };
+  });
+}
+
+// A painted dusk, like the printed souvenir cards, so the photos in the letters stand out.
+function drawDuskSky(pen, w, h) {
+  const sky = pen.createLinearGradient(0, 0, 0, h * .75);
+  for (const [stop, color] of [[0, '#17305a'], [.45, '#5a6fa0'], [.75, '#e59a86'], [1, '#ffd9a0']]) sky.addColorStop(stop, color);
+  pen.fillStyle = sky;
+  pen.fillRect(0, 0, w, h);
+  pen.fillStyle = 'rgba(255,255,255,.8)';
+  for (let i = 0; i < 90; i++) { pen.beginPath(); pen.arc(random() * w, random() * h * .6, 1.5 + random() * 3.5, 0, 7); pen.fill(); }
+}
+
+function drawRidge(pen, w, h, base, height, color, seed) {
+  pen.beginPath();
+  pen.moveTo(0, h);
+  for (let x = 0; x <= w; x += 8) pen.lineTo(x, base - fold(noise(x / 210 + seed, seed)) * height - noise(x / 60 + seed, 3) * height * .25);
+  pen.lineTo(w, h);
+  pen.fillStyle = color;
+  pen.fill();
+}
+
+function drawFrontScene(pen, w, h) {
+  drawDuskSky(pen, w, h);
+  drawRidge(pen, w, h, h * .62, 230, '#8b86ab', 4);
+  drawRidge(pen, w, h, h * .7, 190, '#56699a', 11);
+  drawRidge(pen, w, h, h * .8, 130, '#e8eff9', 23);
+}
+
+function drawPenLine(pen, text, x, y, size) {
+  pen.font = size + 'px Pen';
+  pen.textAlign = 'left';
+  pen.lineJoin = 'round';
+  pen.lineWidth = size * .16;
+  pen.strokeStyle = '#16263f';
+  pen.strokeText(text, x, y);
+  pen.fillStyle = '#ffd34d';
+  pen.fillText(text, x, y);
+}
+
+const LETTER_SIZE = 400;
+function letterStyle(pen) {
+  pen.font = '900 ' + LETTER_SIZE + 'px Archivo';
+  pen.lineJoin = 'round';
+  pen.textAlign = 'left';
+}
+
+// A thick red side, a white edge, then a photo showing through the letter.
+function drawPhotoLetter(pen, view, x, y, width) {
+  for (let depth = 26; depth > 0; depth -= 2) {
+    pen.lineWidth = 26;
+    pen.strokeStyle = depth > 20 ? '#5e0f0c' : '#b3261e';
+    pen.strokeText(view.letter, x + depth, y + depth);
+  }
+  pen.lineWidth = 26;
+  pen.strokeStyle = '#ffffff';
+  pen.strokeText(view.letter, x, y);
+  const tile = document.createElement('canvas'), tall = Math.round(LETTER_SIZE * .78);
+  tile.width = Math.ceil(width);
+  tile.height = tall;
+  const cut = tile.getContext('2d');
+  letterStyle(cut);
+  cut.fillText(view.letter, 0, tall - LETTER_SIZE * .04);
+  cut.globalCompositeOperation = 'source-in';
+  cut.drawImage(takePhoto(view, tile.width, tall), 0, 0);
+  pen.drawImage(tile, x, y - tall + LETTER_SIZE * .04);
+}
+
+function drawBigWord(pen, w) {
+  letterStyle(pen);
+  const gap = 14, widths = LETTERS.map(l => pen.measureText(l.letter).width);
+  const total = widths.reduce((a, b) => a + b, 0) + gap * (LETTERS.length - 1);
+  pen.save();
+  pen.translate(w / 2, 690);
+  pen.transform(1, -.09, 0, 1, 0, 0);            // climbs to the right, like the old souvenir cards
+  pen.scale((w - 130) / total, 1.3);
+  let x = -total / 2 - 8;
+  LETTERS.forEach((view, i) => { letterStyle(pen); drawPhotoLetter(pen, view, x, 0, widths[i]); x += widths[i] + gap; });
+  pen.restore();
+}
+
+function traceRoad(pen, points, x, y, width, stretch) {
+  pen.beginPath();
+  points.forEach(p => pen.lineTo(x + p.across * width, y + p.up * width * stretch));
+}
+
+const TAIL_BEND = .5;               // squeezes the road's side-to-side swing so it fits under the word
+
+// Thick at the start, thin at the tip.
+function drawTapered(pen, spots, thick, thin, color) {
+  pen.strokeStyle = color;
+  spots.slice(1).forEach((spot, i) => {
+    pen.lineWidth = mix(thick, thin, i / spots.length);
+    pen.beginPath();
+    pen.moveTo(spots[i].x, spots[i].y);
+    pen.lineTo(spot.x, spot.y);
+    pen.stroke();
+  });
+}
+
+function drawBulb(pen, x, y, color) {
+  pen.beginPath();
+  pen.arc(x, y, 9, 0, 7);
+  pen.fillStyle = color;
+  pen.fill();
+  pen.lineWidth = 3;
+  pen.strokeStyle = '#ffffff';
+  pen.stroke();
+}
+
+function drawTailTip(pen, tip) {
+  pen.save();
+  pen.translate(tip.x, tip.y);
+  pen.rotate(-.12);
+  pen.beginPath();
+  pen.moveTo(-8, 0);
+  pen.quadraticCurveTo(14, -20, 4, -58);
+  pen.quadraticCurveTo(60, -40, 118, 0);
+  pen.quadraticCurveTo(60, 40, 4, 58);
+  pen.quadraticCurveTo(14, 20, -8, 0);
+  pen.lineJoin = 'round';
+  pen.lineWidth = 14;
+  pen.strokeStyle = '#0c3b2c';
+  pen.stroke();
+  pen.fillStyle = '#12a06d';
+  pen.fill();
+  pen.restore();
+}
+
+// The real road as the dragon's tail, strung with lights.
+function drawTail(pen, w, h) {
+  const width = w - 270, points = roadOnItsSide(4), ups = points.map(p => p.up);
+  const middle = (Math.min(...ups) + Math.max(...ups)) / 2;
+  const spots = points.map(p => ({ x: 80 + p.across * width, y: h - 135 + (p.up - middle) * width * TAIL_BEND }));
+  pen.lineCap = 'round';
+  drawTapered(pen, spots, 58, 26, '#0c3b2c');
+  drawTailTip(pen, spots[spots.length - 1]);
+  drawTapered(pen, spots, 42, 13, '#12a06d');
+  spots.filter((_, i) => i % 19 === 6).forEach((spot, i) => drawBulb(pen, spot.x, spot.y, BULB_COLORS[i % 4]));
+}
+
+function drawFront() {
+  const canvas = el('front'), pen = canvas.getContext('2d'), w = canvas.width, h = canvas.height;
+  drawFrontScene(pen, w, h);
+  drawBigWord(pen, w);
+  drawTail(pen, w, h);
+  drawPenLine(pen, 'Greetings from the', 70, 130, 120);
+  drawPenLine(pen, 'Tail of the', 130, 245, 120);
+  pen.strokeStyle = '#ffffff';
+  pen.lineWidth = 44;
+  pen.strokeRect(0, 0, w, h);
+}
+
+function drawStamp() {
+  const canvas = el('stampart'), pen = canvas.getContext('2d');
+  pen.drawImage(takePhoto(STAMP_VIEW, 300, 360), 0, 0);
+  pen.fillStyle = '#b3261e';
+  pen.fillRect(0, 300, 300, 60);
+  pen.fillStyle = '#ffffff';
+  pen.font = '900 44px Archivo';
+  pen.textAlign = 'center';
+  pen.fillText('US 129', 150, 346);
+}
+
+function drawRingText(pen, text, radius, middle, spread) {
+  [...text].forEach((letter, i) => {
+    pen.save();
+    pen.rotate(middle + (i - (text.length - 1) / 2) * spread);
+    pen.fillText(letter, 0, -radius);
+    pen.restore();
+  });
+}
+
+// A round date stamp. The wavy lines that cancel the stamp are the real road.
+function drawPostmark() {
+  const pen = el('postmark').getContext('2d'), points = roadOnItsSide(6);
+  pen.strokeStyle = pen.fillStyle = '#26314a';
+  pen.textAlign = 'center';
+  pen.lineJoin = 'round';
+  pen.lineWidth = 6;
+  for (let i = 0; i < 4; i++) { traceRoad(pen, points, 330, 90 + i * 54, 480, .4); pen.stroke(); }
+  pen.translate(175, 180);
+  for (const radius of [162, 104]) { pen.beginPath(); pen.arc(0, 0, radius, 0, Math.PI * 2); pen.stroke(); }
+  pen.font = '800 38px Archivo';
+  drawRingText(pen, 'DEALS GAP, N.C.', 119, 0, .245);
+  pen.font = '900 50px Archivo';
+  pen.fillText('DEC 25', 0, 2);
+  pen.fillText('2026', 0, 52);
+}
+
+async function makePostcard() {
+  await Promise.all([document.fonts.load('900 40px Archivo'), document.fonts.load('40px Pen')]).catch(() => {});
+  drawPostmark();
+  drawStamp();
+  drawFront();
+  drawFrame();              // puts the live picture back before the screen updates
+}
+
+let flipTimer = 0;
+const turnCard = written => el('card').classList.toggle('turned', written);
+
+function showPostcard() {
+  if (el('note').classList.contains('show')) return;
+  turnCard(false);
+  showOnly('note');
+  flipTimer = setTimeout(turnCard, wantsStillness() ? 0 : FLIP_AFTER_MS, true);
+}
+
+function flipByHand() {
+  clearTimeout(flipTimer);
+  turnCard(!el('card').classList.contains('turned'));
 }
 
 /* ---------- fingers ---------- */
@@ -4942,6 +5237,8 @@ function listen() {
   view.addEventListener('wheel', e => { state.zoom = clamp(state.zoom * (1 + e.deltaY * .001), .3, 2); }, { passive: true });
   el('start').addEventListener('click', beginQuickRide);
   el('again').addEventListener('click', beginLongRide);
+  el('card').addEventListener('click', flipByHand);
+  el('card').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') flipByHand(); });
   el('sound').addEventListener('click', toggleSound);
   document.addEventListener('visibilitychange', pauseSongWhenHidden);
   seek.addEventListener('input', seekTo);
@@ -4985,7 +5282,9 @@ function start() {
   try {
     renderer = new THREE.WebGLRenderer({ canvas: el('view'), antialias: true, powerPreference: 'high-performance' });
   } catch (error) {
-    showOnly('note');            // no 3D on this device: he still gets the note
+    showOnly('note');            // no 3D on this device: he still gets the written side
+    turnCard(true);
+    drawPostmark();
     el('again').hidden = true;
     return;
   }
@@ -4994,6 +5293,7 @@ function start() {
   fitScreen();
   showOnly('start');
   loadSong();
+  makePostcard();
   requestAnimationFrame(tick);
 }
 start();
